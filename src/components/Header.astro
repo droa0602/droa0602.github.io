@@ -59,11 +59,35 @@ function esActiva(href: string) {
 
 		<nav class="nav-principal" id="menu-principal" aria-label="Menú principal">
 			{
-				navegacion.map((item) => (
-					<a href={item.href} aria-current={esActiva(item.href) ? 'page' : undefined}>
-						{item.texto}
-					</a>
-				))
+				navegacion.map((item) =>
+					item.hijos ? (
+						// Pestaña con sub-entradas. En escritorio el submenú se
+						// despliega con :hover y :focus-within (solo CSS, también
+						// funciona con el teclado); en celular siempre se ve.
+						<div class="nav-grupo">
+							<a
+								href={item.href}
+								class="nav-padre"
+								aria-current={esActiva(item.href) ? 'page' : undefined}
+							>
+								{item.texto}
+							</a>
+							<ul class="nav-submenu">
+								{item.hijos.map((hijo) => (
+									<li>
+										<a href={hijo.href} aria-current={esActiva(hijo.href) ? 'page' : undefined}>
+											{hijo.texto}
+										</a>
+									</li>
+								))}
+							</ul>
+						</div>
+					) : (
+						<a href={item.href} aria-current={esActiva(item.href) ? 'page' : undefined}>
+							{item.texto}
+						</a>
+					),
+				)
 			}
 		</nav>
 	</div>

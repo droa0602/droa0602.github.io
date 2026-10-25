@@ -245,6 +245,36 @@ body.con-boton-radio {
 	color: var(--color-primario);
 }
 
+/* Pestaña con sub-entradas (Radio). En celular las sub-entradas se ven
+   siempre, debajo de la pestaña y con sangría; en escritorio se vuelven un
+   menú desplegable (ver el @media de pantallas grandes). */
+.nav-grupo {
+	display: flex;
+	flex-direction: column;
+}
+
+.nav-grupo .nav-padre {
+	border-bottom: 0;
+}
+
+.nav-submenu {
+	list-style: none;
+	margin: 0;
+	padding: 0 0 0.4rem 1rem;
+	border-bottom: 1px solid var(--color-borde);
+}
+
+.nav-grupo:last-child .nav-submenu {
+	border-bottom: 0;
+}
+
+.nav-submenu a {
+	display: block;
+	font-weight: 500;
+	padding: 0.55rem 0.25rem;
+	border-bottom: 0;
+}
+
 /* ---------------------------------------------------------------------------
    PIEZAS REUTILIZABLES: secciones, rejillas de tarjetas y botones
    --------------------------------------------------------------------------- */
@@ -696,6 +726,130 @@ body.con-boton-radio {
 	border: 0;
 }
 
+/* Tarjetas-enlace de la portada /radio/ (una por sub-entrada). */
+.tarjeta-seccion {
+	display: flex;
+	flex-direction: column;
+	gap: 0.4rem;
+	height: 100%;
+	padding: 1.25rem;
+	border: 1px solid var(--color-acento-borde);
+	border-radius: var(--radio);
+	background: var(--color-fondo);
+	color: var(--color-texto-suave);
+	text-decoration: none;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tarjeta-seccion:hover {
+	border-color: var(--color-acento);
+	box-shadow: var(--sombra);
+}
+
+.tarjeta-seccion-titulo {
+	font-size: 1.15rem;
+	font-weight: 700;
+	color: var(--color-acento);
+}
+
+/* Tarifario: lista servicio / precio. */
+.lista-tarifas {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	border: 1px solid var(--color-borde);
+	border-radius: var(--radio);
+	overflow: hidden;
+}
+
+.lista-tarifas li {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 0.9rem 1rem;
+	border-bottom: 1px solid var(--color-borde);
+}
+
+.lista-tarifas li:last-child {
+	border-bottom: 0;
+}
+
+.tarifa-servicio {
+	font-weight: 600;
+}
+
+.tarifa-detalle {
+	display: block;
+	font-weight: 400;
+	font-size: 0.9rem;
+	color: var(--color-texto-suave);
+}
+
+.tarifa-precio {
+	font-weight: 800;
+	color: var(--color-acento);
+	white-space: nowrap;
+}
+
+.tarifa-nota {
+	font-size: 0.9rem;
+	color: var(--color-texto-suave);
+	margin: 0.75rem 0 0;
+}
+
+/* Botón con el color de la radio. */
+.boton-radio {
+	background: var(--color-acento);
+}
+
+.boton-radio:hover {
+	background: var(--color-acento-oscuro);
+}
+
+/* ---------------------------------------------------------------------------
+   NOTICIERO: tarjetas del listado y foto de cada noticia
+   --------------------------------------------------------------------------- */
+
+/* Contenedor de la portada de la tarjeta, para poder superponer la marca
+   "Video" encima de la imagen. */
+.tarjeta-portada {
+	position: relative;
+	display: block;
+}
+
+.tarjeta-imagen-radio {
+	background: var(--color-acento-suave);
+	color: var(--color-acento);
+	font-size: 1rem;
+}
+
+.marca-video {
+	position: absolute;
+	left: 0.75rem;
+	bottom: 0.75rem;
+	background: rgba(0, 0, 0, 0.75);
+	color: #fff;
+	font-size: 0.8rem;
+	font-weight: 700;
+	padding: 0.2rem 0.6rem;
+	border-radius: 999px;
+}
+
+/* Foto principal de una noticia: siempre horizontal (16:9), recortada al
+   centro si la foto original es vertical. */
+.noticia-imagen {
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+	margin: 1.5rem 0;
+}
+
+/* Imágenes que se agregan dentro del texto de la noticia. */
+.cuerpo-entrada img {
+	margin: 1.5rem 0;
+}
+
 /* ---------------------------------------------------------------------------
    BOTÓN FLOTANTE "RADIO EN VIVO"
    ---------------------------------------------------------------------------
@@ -857,6 +1011,59 @@ body.con-boton-radio {
 	/* Subrayado amarillo en la pestaña activa (solo en escritorio). */
 	.nav-principal a[aria-current='page'] {
 		box-shadow: inset 0 -3px 0 var(--color-amarillo);
+	}
+
+	/* Submenú desplegable. Se abre al pasar el mouse o al llegar con el
+	   teclado (Tab) a cualquiera de sus enlaces. */
+	.nav-grupo {
+		position: relative;
+	}
+
+	.nav-padre::after {
+		content: '▾';
+		margin-left: 0.3rem;
+		font-size: 0.8em;
+	}
+
+	.nav-submenu {
+		display: none;
+		position: absolute;
+		top: 100%;
+		/* Radio es la última pestaña: el menú se alinea a la derecha para
+		   no salirse de la pantalla. */
+		right: 0;
+		min-width: 15rem;
+		padding: 0.4rem;
+		background: var(--color-fondo);
+		border: 1px solid var(--color-borde);
+		border-radius: var(--radio);
+		box-shadow: var(--sombra);
+		z-index: 25;
+	}
+
+	.nav-grupo:last-child .nav-submenu {
+		border-bottom: 1px solid var(--color-borde);
+	}
+
+	.nav-grupo:hover .nav-submenu,
+	.nav-grupo:focus-within .nav-submenu {
+		display: block;
+	}
+
+	.nav-submenu a {
+		padding: 0.55rem 0.75rem;
+		border-radius: 8px;
+		white-space: nowrap;
+	}
+
+	.nav-submenu a:hover {
+		background: var(--color-fondo-suave);
+	}
+
+	.nav-submenu a[aria-current='page'] {
+		box-shadow: none;
+		background: var(--color-acento-suave);
+		color: var(--color-acento-oscuro);
 	}
 
 	.rejilla {

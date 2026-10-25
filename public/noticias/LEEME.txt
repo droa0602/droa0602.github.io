@@ -1,0 +1,4 @@
+Fotos de las noticias del Noticiero (/radio/noticiero/).
+
+Esta carpeta la llena Pages CMS automáticamente cuando se sube una foto
+desde el formulario de una noticia. No hace falta tocarla a mano.

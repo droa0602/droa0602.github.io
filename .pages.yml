@@ -1,0 +1,69 @@
+# =============================================================================
+# CONFIGURACIÓN DE PAGES CMS (https://pagescms.org)
+# =============================================================================
+# Pages CMS es el panel con formularios para publicar noticias sin tocar
+# código. Este archivo le dice qué se puede editar y con qué campos.
+#
+# Cada noticia que se guarda desde el panel se convierte en un archivo .md
+# dentro de src/content/noticias/ (un commit en este repo), y el workflow de
+# GitHub publica el sitio solo. Nada se guarda fuera del repositorio.
+#
+# Si se cambia un campo aquí, hay que cambiarlo también en el esquema de
+# `noticias` en src/content.config.ts (y al revés).
+# =============================================================================
+
+# Dónde se guardan las fotos que se suben desde el panel, y con qué ruta
+# quedan escritas en la noticia (todo lo de public/ se publica en la raíz).
+media:
+  input: public/noticias
+  output: /noticias
+  categories: [image]
+  # Renombra los archivos sin tildes ni espacios ("Foto Día.JPG" → "foto-dia.jpg").
+  rename: safe
+
+content:
+  - name: noticias
+    label: Noticiero
+    type: collection
+    path: src/content/noticias
+    # Nombre del archivo y, por lo tanto, de la dirección de la noticia:
+    # /radio/noticiero/2026-10-25-titulo-de-la-noticia/
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      primary: titulo
+      fields: [titulo, fecha]
+      default:
+        sort: fecha
+        order: desc
+    fields:
+      - name: titulo
+        label: Título
+        type: string
+        required: true
+
+      - name: fecha
+        label: Fecha
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+
+      - name: imagen
+        label: Foto
+        type: image
+        description: Mejor si es horizontal (celular acostado). Si es vertical, se recorta al centro.
+
+      - name: video
+        label: Video de YouTube (opcional)
+        type: string
+        description: Pega aquí el enlace del video de YouTube. Si pones video, se muestra el video en vez de la foto.
+
+      - name: resumen
+        label: Resumen (opcional)
+        type: text
+        description: Una o dos frases que salen en el listado. Si lo dejas vacío, se usa el comienzo del texto.
+
+      - name: body
+        label: Texto de la noticia
+        type: rich-text
+        required: true

@@ -6,19 +6,36 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
-const blog = defineCollection({
+// Campo de texto opcional. Pages CMS guarda los campos que se dejan vacíos
+// como "" o null; aquí ambos se convierten en undefined, para que las
+// páginas solo tengan que preguntar "¿hay valor o no?".
+const textoOpcional = z
+	.string()
+	.nullish()
+	.transform((valor) => valor?.trim() || undefined);
+
+// Noticias del Noticiero de la radio (/radio/noticiero/). Normalmente NO se
+// escriben a mano: se crean desde el formulario de Pages CMS (configurado en
+// .pages.yml, en la raíz del repo), que guarda aquí un .md por noticia.
+// Si se cambia un campo aquí, hay que cambiarlo también en .pages.yml.
+const noticias = defineCollection({
 	// glob() le dice a Astro dónde están los archivos de esta colección:
-	// todos los .md dentro de src/content/blog.
-	loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
+	// todos los .md dentro de src/content/noticias.
+	loader: glob({ pattern: '**/*.md', base: './src/content/noticias' }),
 	schema: z.object({
-		title: z.string(),
-		description: z.string(),
-		// pubDate se escribe como texto en el front matter (ej. 2026-08-20)
-		// y z.coerce.date() lo convierte automáticamente a un objeto Date.
-		pubDate: z.coerce.date(),
-		author: z.string().default('Fundación FundeUpia'),
-		// Imagen de portada opcional para la entrada (ruta dentro de /public).
-		image: z.string().optional(),
+		titulo: z.string(),
+		// Se escribe como texto (ej. 2026-08-20) y z.coerce.date() lo
+		// convierte automáticamente a un objeto Date.
+		fecha: z.coerce.date(),
+		// Foto horizontal (ruta dentro de /public, ej. '/noticias/foto.jpg').
+		imagen: textoOpcional,
+		// Enlace de YouTube, en cualquiera de sus formas (youtube.com/watch?v=,
+		// youtu.be/, /live/...). Si hay video, se muestra en lugar de la foto.
+		video: textoOpcional,
+		// Frase corta para la tarjeta del listado. Si falta, se usa el
+		// comienzo del texto de la noticia.
+		resumen: textoOpcional,
+		autor: textoOpcional.transform((valor) => valor ?? 'Fundación FundeUpia'),
 	}),
 });
 
@@ -41,4 +58,4 @@ const proyectos = defineCollection({
 	}),
 });
 
-export const collections = { blog, proyectos };
+export const collections = { noticias, proyectos };

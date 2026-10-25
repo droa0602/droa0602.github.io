@@ -1,0 +1,36 @@
+---
+// Ruta dinámica: genera una página por cada noticia de src/content/noticias/.
+// getStaticPaths() le dice a Astro, durante el build, qué URLs crear
+// ("/radio/noticiero/nombre-del-archivo/"). Como el sitio se publica como
+// HTML estático en GitHub Pages, todas se generan de una vez al compilar:
+// por eso una noticia nueva tarda 1 o 2 minutos en aparecer (lo que tarda
+// el workflow de despliegue).
+import { getCollection, render } from 'astro:content';
+import NoticiaLayout from '../../../layouts/NoticiaLayout.astro';
+import { extracto } from '../../../lib/noticias';
+
+export async function getStaticPaths() {
+	const noticias = await getCollection('noticias');
+	return noticias.map((noticia) => ({
+		params: { slug: noticia.id },
+		props: { noticia },
+	}));
+}
+
+const { noticia } = Astro.props;
+const { titulo, fecha, autor, imagen, video, resumen } = noticia.data;
+
+// render() convierte el Markdown de la noticia en HTML; <Content /> lo imprime.
+const { Content } = await render(noticia);
+---
+
+<NoticiaLayout
+	titulo={titulo}
+	descripcion={resumen ?? extracto(noticia.body)}
+	fecha={fecha}
+	autor={autor}
+	imagen={imagen}
+	video={video}
+>
+	<Content />
+</NoticiaLayout>

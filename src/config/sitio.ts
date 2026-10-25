@@ -88,12 +88,12 @@ export const radio = {
 	// false = el botón NO se muestra en ninguna página (situación actual,
 	//         porque la emisora todavía solo transmite al aire).
 	// true  = el botón aparece fijo en la esquina inferior de todas las
-	//         páginas y lleva a /radio/.
+	//         páginas y lleva a /radio/en-vivo/.
 	// Cuando la radio esté montada, cambiar SOLO esta línea a true.
 	radioEnVivo: false,
 
 	// --------------------------------------------------------------------
-	// TRANSMISIÓN EN VIVO POR YOUTUBE (dentro de la página /radio/)
+	// TRANSMISIÓN EN VIVO POR YOUTUBE (dentro de la página /radio/en-vivo/)
 	// --------------------------------------------------------------------
 	// Mientras `activa` sea false, la página muestra un aviso de
 	// "próximamente" en lugar del reproductor. Para activarla:
@@ -146,6 +146,26 @@ export const radio = {
 		{ nombre: 'TODO: Nombre y apellido', programa: 'TODO: Programa que presenta', foto: '' },
 		{ nombre: 'TODO: Nombre y apellido', programa: 'TODO: Programa que presenta', foto: '' },
 	],
+
+	/**
+	 * Tarifario de pauta publicitaria (página /radio/cronograma-y-tarifario/).
+	 * Cada fila es un servicio con su detalle y su precio, escritos tal como
+	 * se le muestran al visitante. Para quitar o agregar servicios, borra o
+	 * copia una línea.
+	 * TODO: reemplazar por las tarifas reales.
+	 */
+	tarifario: {
+		// Texto pequeño debajo de la tabla. Dejar en '' para que no se muestre.
+		nota: 'TODO: Precios en pesos colombianos. Consulta descuentos por paquetes.',
+		// Mensaje con el que se abre WhatsApp desde el botón "Quiero pautar".
+		mensajeWhatsapp: 'Hola, quisiera información para pautar en la radio.',
+		tarifas: [
+			{ servicio: 'TODO: Cuña de 30 segundos', detalle: 'TODO: Por emisión', precio: 'TODO: $00.000' },
+			{ servicio: 'TODO: Mención en vivo', detalle: 'TODO: Por mención', precio: 'TODO: $00.000' },
+			{ servicio: 'TODO: Paquete mensual', detalle: 'TODO: 30 cuñas al mes', precio: 'TODO: $000.000' },
+			{ servicio: 'TODO: Patrocinio de programa', detalle: 'TODO: Por mes', precio: 'TODO: $000.000' },
+		],
+	},
 };
 
 /**
@@ -176,10 +196,44 @@ export const documentos = [
 	{ nombre: 'Estatutos de la fundación', anio: '', archivo: '' },
 ];
 
-/** Pestañas del menú principal. El orden de esta lista es el del menú. */
-export const navegacion = [
+/** Una pestaña del menú. `hijos` son las sub-entradas que se despliegan. */
+export interface ItemMenu {
+	texto: string;
+	href: string;
+	/** Frase corta para la tarjeta que se muestra en la página del padre. */
+	descripcion?: string;
+	hijos?: ItemMenu[];
+}
+
+/**
+ * Pestañas del menú principal. El orden de esta lista es el del menú, y el
+ * orden de `hijos` es el del submenú. En escritorio los hijos se despliegan
+ * al pasar el mouse por la pestaña; en celular se ven debajo de ella, con
+ * sangría.
+ */
+export const navegacion: ItemMenu[] = [
 	{ texto: 'Inicio', href: '/' },
 	{ texto: 'Nosotros', href: '/nosotros/' },
 	{ texto: 'Proyectos', href: '/proyectos/' },
-	{ texto: 'Radio', href: '/radio/' },
+	{
+		texto: 'Radio',
+		href: '/radio/',
+		hijos: [
+			{
+				texto: 'Radio en vivo',
+				href: '/radio/en-vivo/',
+				descripcion: 'Escúchanos, conoce la frecuencia y a nuestros presentadores.',
+			},
+			{
+				texto: 'Cronograma y tarifario',
+				href: '/radio/cronograma-y-tarifario/',
+				descripcion: 'La programación por días y las tarifas para pautar.',
+			},
+			{
+				texto: 'Noticiero',
+				href: '/radio/noticiero/',
+				descripcion: 'Las noticias de la emisora y de la comunidad.',
+			},
+		],
+	},
 ];

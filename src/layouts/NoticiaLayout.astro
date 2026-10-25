@@ -1,0 +1,60 @@
+---
+// Layout para la página de UNA noticia del Noticiero. Se usa desde
+// src/pages/radio/noticiero/[slug].astro. Se apoya en BaseLayout para el
+// <html> general y agrega la cabecera propia de la noticia: fecha, autor,
+// título y, debajo, el video o la foto. El texto ya convertido a HTML
+// llega por <slot />.
+//
+// Foto y video se muestran siempre en formato horizontal (16:9): una foto
+// vertical tomada con el celular se recorta al centro en vez de verse
+// estirada o gigante.
+import BaseLayout from './BaseLayout.astro';
+import { fechaLarga, idYoutube } from '../lib/noticias';
+
+interface Props {
+	titulo: string;
+	descripcion: string;
+	fecha: Date;
+	autor: string;
+	imagen?: string;
+	video?: string;
+}
+
+const { titulo, descripcion, fecha, autor, imagen, video } = Astro.props;
+
+// Si hay un enlace de YouTube válido, se muestra el video en lugar de la foto.
+const videoId = idYoutube(video);
+---
+
+<!-- ancho="lectura": columna angosta, más cómoda para leer una noticia. -->
+<BaseLayout titulo={titulo} descripcion={descripcion} ancho="lectura">
+	<a href="/radio/noticiero/" class="enlace-volver">&larr; Volver al Noticiero</a>
+	<article>
+		<header class="encabezado-entrada">
+			<p class="fecha-entrada">
+				{fechaLarga(fecha)} · {autor}
+			</p>
+			<h1>{titulo}</h1>
+		</header>
+
+		{
+			videoId ? (
+				<div class="video-embed">
+					<iframe
+						src={`https://www.youtube.com/embed/${videoId}`}
+						title={titulo}
+						loading="lazy"
+						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+						allowfullscreen
+					></iframe>
+				</div>
+			) : (
+				imagen && <img src={imagen} alt={titulo} class="noticia-imagen" />
+			)
+		}
+
+		<div class="cuerpo-entrada">
+			<slot />
+		</div>
+	</article>
+</BaseLayout>

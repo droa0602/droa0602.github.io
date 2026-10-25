@@ -1,0 +1,65 @@
+---
+// Noticiero de la radio ("/radio/noticiero/"): listado de noticias, de la más
+// reciente a la más antigua. Reemplaza al antiguo blog (/blog/), que ahora
+// redirige aquí (ver `redirects` en astro.config.mjs).
+//
+// Las noticias se agregan desde Pages CMS (ver .pages.yml); cada una es un
+// archivo .md en src/content/noticias/.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { radio } from '../../../config/sitio';
+import { extracto, fechaLarga, idYoutube, miniaturaYoutube } from '../../../lib/noticias';
+
+const noticias = (await getCollection('noticias')).sort(
+	(a, b) => b.data.fecha.valueOf() - a.data.fecha.valueOf(),
+);
+---
+
+<BaseLayout
+	titulo="Noticiero"
+	descripcion={`Noticiero de ${radio.nombre}: noticias de la emisora y de la comunidad.`}
+>
+	<section class="radio-encabezado">
+		<h1>Noticiero</h1>
+		<p>Las noticias de {radio.nombre} y de nuestra comunidad.</p>
+	</section>
+
+	{
+		noticias.length === 0 ? (
+			<p class="transmision-pendiente">Muy pronto publicaremos aquí nuestras noticias.</p>
+		) : (
+			<ul class="rejilla rejilla-tres">
+				{noticias.map((noticia) => {
+					const { titulo, fecha, imagen, video, resumen } = noticia.data;
+					const enlace = `/radio/noticiero/${noticia.id}/`;
+					// Portada de la tarjeta: la foto; si no hay, la miniatura del
+					// video; si tampoco hay video, un recuadro con el nombre.
+					const videoId = idYoutube(video);
+					const portada = imagen ?? (videoId && miniaturaYoutube(videoId));
+					return (
+						<li class="tarjeta">
+							<a href={enlace} class="tarjeta-portada" tabindex="-1" aria-hidden="true">
+								{portada ? (
+									<img src={portada} alt="" class="tarjeta-imagen" loading="lazy" />
+								) : (
+									<div class="tarjeta-imagen-vacia tarjeta-imagen-radio">Noticiero</div>
+								)}
+								{videoId && <span class="marca-video">▶ Video</span>}
+							</a>
+							<div class="tarjeta-cuerpo">
+								<p class="fecha">{fechaLarga(fecha)}</p>
+								<h3>
+									<a href={enlace}>{titulo}</a>
+								</h3>
+								<p>{resumen ?? extracto(noticia.body)}</p>
+								<p class="tarjeta-pie">
+									<a href={enlace}>Leer la noticia &rarr;</a>
+								</p>
+							</div>
+						</li>
+					);
+				})}
+			</ul>
+		)
+	}
+</BaseLayout>
