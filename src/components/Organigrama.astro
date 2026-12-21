@@ -1,0 +1,65 @@
+---
+// Organigrama de la fundación, dibujado con HTML y CSS (sin imagen) para
+// que se lea bien en celular y se actualice editando texto.
+//
+// Los cargos y nombres salen de `organigrama` en src/config/sitio.ts. Aquí
+// solo está la forma del árbol:
+//
+//              Asamblea ──── Revisor fiscal
+//                 │
+//             Consejo Directivo
+//                 │
+//   Asesoría ─ Dirección ─ Asesoría
+//   jurídica       │       contable
+//      ┌──────┬────┴───┬──────┐
+//     equipo (último nivel)
+//
+// En escritorio se ve el árbol con sus líneas; en celular, una columna por
+// niveles (los estilos están en global.css, sección ORGANIGRAMA).
+import { organigrama, type CargoOrganigrama } from '../config/sitio';
+
+const o = organigrama;
+
+/** Clases de cada tipo de recuadro. */
+type Tipo = 'principal' | 'lateral' | 'equipo';
+const caja = (tipo: Tipo, extra = '') => `org-nodo org-${tipo} ${extra}`.trim();
+const nodos: { dato: CargoOrganigrama; clase: string }[][] = [
+	[
+		{ dato: o.asamblea, clase: caja('principal') },
+		{ dato: o.revisorFiscal, clase: caja('lateral', 'org-der') },
+	],
+	[{ dato: o.consejo, clase: caja('principal') }],
+	[
+		{ dato: o.asesoriaJuridica, clase: caja('lateral', 'org-izq') },
+		{ dato: o.direccion, clase: caja('principal') },
+		{ dato: o.asesoriaContable, clase: caja('lateral', 'org-der') },
+	],
+];
+---
+
+<div class="organigrama">
+	{
+		nodos.map((fila) => (
+			<div class="org-fila">
+				{fila.map(({ dato, clase }) => (
+					<div class={clase}>
+						<span class="org-cargo">{dato.cargo}</span>
+						{dato.nombre && <span class="org-nombre">{dato.nombre}</span>}
+					</div>
+				))}
+			</div>
+		))
+	}
+	<ul class="org-equipo">
+		{
+			o.equipo.map((dato) => (
+				<li>
+					<div class={caja('equipo')}>
+						<span class="org-cargo">{dato.cargo}</span>
+						{dato.nombre && <span class="org-nombre">{dato.nombre}</span>}
+					</div>
+				</li>
+			))
+		}
+	</ul>
+</div>

@@ -1,32 +1,19 @@
 ---
-// Página "Nosotros" ("/nosotros/"): historia, misión, visión, equipo
-// directivo y transparencia.
+// Página "Nosotros" ("/nosotros/"): historia, misión, visión, organigrama
+// y transparencia.
 //
 // Los TEXTOS largos (historia, misión, visión) se escriben aquí mismo, porque
-// son propios de esta página. En cambio el EQUIPO y los DOCUMENTOS salen de
-// src/config/sitio.ts, porque son listas que se editan seguido y conviene
+// son propios de esta página. En cambio el ORGANIGRAMA y los DOCUMENTOS salen
+// de src/config/sitio.ts, porque son listas que se editan seguido y conviene
 // tenerlas en un solo archivo.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { sitio, equipo, documentos } from '../config/sitio';
-
-/**
- * Iniciales de una persona, para el círculo que se muestra cuando todavía no
- * hay foto. Quita el prefijo "TODO:" para que no salga una "T".
- */
-function iniciales(nombre: string) {
-	return nombre
-		.replace(/^TODO:\s*/i, '')
-		.split(/\s+/)
-		.filter(Boolean)
-		.slice(0, 2)
-		.map((palabra) => palabra[0].toUpperCase())
-		.join('');
-}
+import Organigrama from '../components/Organigrama.astro';
+import { sitio, documentos } from '../config/sitio';
 ---
 
 <BaseLayout
 	titulo="Nosotros"
-	descripcion="Historia, misión, visión, equipo y documentos de la Fundación FundeUpia."
+	descripcion="Historia, misión, visión, organigrama y documentos de la Fundación FundeUpia."
 >
 	<h1>Nosotros</h1>
 
@@ -81,43 +68,13 @@ function iniciales(nombre: string) {
 		</ul>
 	</section>
 
-	<!-- EQUIPO DIRECTIVO (se edita en src/config/sitio.ts) -->
+	<!-- ORGANIGRAMA (cargos y nombres en src/config/sitio.ts) -->
 	<section class="seccion">
-		<h2 class="seccion-titulo">Equipo directivo</h2>
+		<h2 class="seccion-titulo">Organigrama</h2>
 		<p class="seccion-intro">
-			Las personas que dirigen y representan a la fundación.
+			Así está organizada la fundación y el equipo de {sitio.nombre}.
 		</p>
-		<ul class="rejilla rejilla-cuatro">
-			{
-				equipo.map((persona) => (
-					<li class="tarjeta-persona">
-						{
-							persona.foto ? (
-								<img
-									src={persona.foto}
-									alt={persona.nombre}
-									class="persona-foto"
-									loading="lazy"
-								/>
-							) : (
-								/* Círculo con iniciales mientras no haya foto. */
-								<div class="persona-inicial" aria-hidden="true">
-									{iniciales(persona.nombre)}
-								</div>
-							)
-						}
-						<p class="persona-nombre">{persona.nombre}</p>
-						<p class="persona-cargo">{persona.cargo}</p>
-					</li>
-				))
-			}
-		</ul>
-		<p class="aviso-todo">
-			<strong>TODO:</strong> reemplazar nombres y cargos en la lista
-			<code>equipo</code> de <code>src/config/sitio.ts</code>, y subir las
-			fotos a <code>public/equipo/</code> (por ejemplo
-			<code>/equipo/ana-gomez.jpg</code>).
-		</p>
+		<Organigrama />
 	</section>
 
 	<!-- TRANSPARENCIA (los PDFs van en public/documentos/) -->

@@ -633,7 +633,205 @@ body.con-boton-radio {
 	margin: 0;
 }
 
-/* Tarjetas de personas (equipo directivo y presentadores de la radio). */
+/* ---------------------------------------------------------------------------
+   ORGANIGRAMA (componente Organigrama.astro)
+   ---------------------------------------------------------------------------
+   En celular es una columna: cada nivel uno debajo del otro, y el equipo
+   en dos columnas. Desde 768px (ver el @media del final) se vuelve árbol:
+   el cargo principal al centro, los laterales a los lados unidos con una
+   línea, y el equipo en una fila colgando de la Dirección. */
+
+.organigrama {
+	--org-linea: var(--color-azul-medio-borde);
+	--org-espacio: 1.5rem; /* alto de las líneas entre niveles */
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+}
+
+.org-fila {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+.org-nodo {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 0.15rem;
+	padding: 0.75rem 1rem;
+	border-radius: var(--radio);
+	text-align: center;
+	position: relative;
+}
+
+.org-cargo {
+	font-weight: 700;
+	font-size: 0.85rem;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.org-nombre {
+	font-size: 0.95rem;
+}
+
+/* Cadena de mando: azul del logo con franja amarilla. */
+.org-principal {
+	background: var(--color-primario);
+	color: #fff;
+	border-bottom: 3px solid var(--color-amarillo);
+}
+
+.org-principal .org-nombre {
+	color: rgba(255, 255, 255, 0.85);
+}
+
+/* Control y asesorías: celeste claro. */
+.org-lateral {
+	background: var(--color-fondo-suave);
+	border: 1px solid var(--color-azul-medio-borde);
+	color: var(--color-primario-oscuro);
+}
+
+/* Equipo de trabajo. */
+.org-equipo {
+	list-style: none;
+	margin: 0.75rem 0 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 0.5rem;
+}
+
+.org-equipo .org-nodo {
+	height: 100%;
+	background: var(--color-fondo);
+	border: 1px solid var(--color-azul-medio-borde);
+	border-top: 3px solid var(--color-amarillo);
+	color: var(--color-primario-oscuro);
+}
+
+.org-equipo .org-nombre {
+	color: var(--color-texto-suave);
+}
+
+@media (min-width: 768px) {
+	.organigrama {
+		gap: var(--org-espacio);
+	}
+
+	/* Tres columnas: lateral izquierdo | principal | lateral derecho.
+	   Las de los lados son iguales, así el principal queda centrado. */
+	.org-fila {
+		display: grid;
+		grid-template-columns: 1fr minmax(15rem, 18rem) 1fr;
+		column-gap: 2rem;
+		align-items: stretch;
+	}
+
+	.org-principal {
+		grid-column: 2;
+	}
+
+	.org-lateral {
+		max-width: 15rem;
+		width: 100%;
+	}
+
+	.org-izq {
+		grid-column: 1;
+		justify-self: end;
+	}
+
+	.org-der {
+		grid-column: 3;
+		justify-self: start;
+	}
+
+	/* Línea horizontal que une cada lateral con el principal (2rem = el
+	   column-gap de la fila). */
+	.org-lateral::before {
+		content: '';
+		position: absolute;
+		top: 50%;
+		width: 2rem;
+		border-top: 2px solid var(--org-linea);
+	}
+
+	.org-der::before {
+		right: 100%;
+	}
+
+	.org-izq::before {
+		left: 100%;
+	}
+
+	/* Línea vertical que baja del nivel anterior a cada principal. */
+	.org-fila + .org-fila .org-principal::after {
+		content: '';
+		position: absolute;
+		bottom: 100%;
+		left: 50%;
+		height: var(--org-espacio);
+		border-left: 2px solid var(--org-linea);
+	}
+
+	/* Equipo: una fila colgando de la Dirección. Cada <li> dibuja su tramo
+	   de la barra horizontal (::before) y su línea de bajada (::after); el
+	   primero y el último cortan la barra a la mitad para que no sobresalga. */
+	.org-equipo {
+		display: flex;
+		margin-top: 0;
+		gap: 0;
+		position: relative;
+	}
+
+	/* Línea que baja de la Dirección hasta la barra del equipo. */
+	.org-equipo::before {
+		content: '';
+		position: absolute;
+		bottom: 100%;
+		left: 50%;
+		height: var(--org-espacio);
+		border-left: 2px solid var(--org-linea);
+	}
+
+	.org-equipo li {
+		flex: 1;
+		position: relative;
+		padding: var(--org-espacio) 0.5rem 0;
+	}
+
+	.org-equipo li::before {
+		content: '';
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		border-top: 2px solid var(--org-linea);
+	}
+
+	.org-equipo li:first-child::before {
+		left: 50%;
+	}
+
+	.org-equipo li:last-child::before {
+		right: 50%;
+	}
+
+	.org-equipo li::after {
+		content: '';
+		position: absolute;
+		top: 0;
+		left: 50%;
+		height: var(--org-espacio);
+		border-left: 2px solid var(--org-linea);
+	}
+}
+
+/* Tarjetas de personas (presentadores de la radio). */
 .tarjeta-persona {
 	border: 1px solid var(--color-borde);
 	border-radius: var(--radio);

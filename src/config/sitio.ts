@@ -187,18 +187,35 @@ export const radio = {
 	},
 };
 
+/** Un recuadro del organigrama. `nombre` puede quedar en '' (solo cargo). */
+export interface CargoOrganigrama {
+	cargo: string;
+	nombre: string;
+}
+
 /**
- * Equipo directivo, para las tarjetas de la página /nosotros/.
- * `foto`: ruta dentro de /public (ej. '/equipo/ana-gomez.jpg'). Si se deja
- * en '', se muestra un círculo con las iniciales del nombre.
- * TODO: reemplazar por el equipo real.
+ * Organigrama de la fundación (página /nosotros/). La forma del árbol está
+ * fija en nosotros.astro; aquí solo se cambian cargos y nombres. Para
+ * agregar o quitar personas del último nivel, se agrega o borra una línea
+ * en `equipo`.
  */
-export const equipo = [
-	{ nombre: 'TODO: Nombre y apellido', cargo: 'TODO: Directora ejecutiva', foto: '' },
-	{ nombre: 'TODO: Nombre y apellido', cargo: 'TODO: Coordinador de proyectos', foto: '' },
-	{ nombre: 'TODO: Nombre y apellido', cargo: 'TODO: Tesorera', foto: '' },
-	{ nombre: 'TODO: Nombre y apellido', cargo: 'TODO: Representante legal', foto: '' },
-];
+export const organigrama = {
+	asamblea: { cargo: 'Asamblea General', nombre: '' },
+	// Va al lado de la Asamblea (control).
+	revisorFiscal: { cargo: 'Revisor fiscal', nombre: 'Hildebrando Dueñas' },
+	consejo: { cargo: 'Consejo Directivo 2025-2027', nombre: 'Rodrigo Rueda – Presidente' },
+	direccion: { cargo: 'Directora ejecutiva', nombre: 'Andrea Guevara' },
+	// Van a los lados de la Dirección (apoyo externo).
+	asesoriaJuridica: { cargo: 'Asesoría jurídica', nombre: 'Andrés Salas' },
+	asesoriaContable: { cargo: 'Asesoría contable', nombre: 'Katherine Mendoza' },
+	// Último nivel, debajo de la Dirección.
+	equipo: [
+		{ cargo: 'Periodista', nombre: '' },
+		{ cargo: 'Asistente administrativa', nombre: 'Ady Bohórquez' },
+		{ cargo: 'Operadores técnicos', nombre: 'Jorge Sastoque y Carlos Escobar' },
+		{ cargo: 'Servicios generales', nombre: 'Marina Torres' },
+	],
+} satisfies Record<string, CargoOrganigrama | CargoOrganigrama[]>;
 
 /**
  * Documentos de transparencia (sección de /nosotros/).
