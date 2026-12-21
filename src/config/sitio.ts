@@ -13,15 +13,14 @@
 export const sitio = {
 	// TODO: confirmar el nombre exacto como debe aparecer en el sitio.
 	nombre: 'FundeUpia',
-	nombreCompleto: 'Fundación FundeUpia',
+	nombreCompleto: 'Fundación para el Desarrollo del Upía',
 	// Eslogan de la fundación. Se muestra debajo del título en la sección
 	// principal del Inicio y en el pie de página.
 	eslogan: 'Unidos, generando paz y progreso',
 	// Foto de fondo de la sección principal del Inicio. Ruta dentro de
-	// /public, escrita tal cual (con espacios y tildes): index.astro la
-	// convierte en una dirección web válida. Si se cambia el nombre del
+	// /public (los fondos van en public/fondos/). Si se cambia el nombre del
 	// archivo, hay que cambiarlo también aquí.
-	fondoInicio: '/fotos de fondo backgrouds/Rio_Upía_en_el_puente_el_secreto.jpg',
+	fondoInicio: '/fondos/background-1.jpg',
 	// Se usa en la etiqueta <meta description> por defecto.
 	descripcion:
 		'Fundación para el Desarrollo del Upía – FundeUpia: más de 40 años contribuyendo al desarrollo social, económico, cultural y educativo de la región.',
@@ -69,12 +68,14 @@ export function enlaceWhatsapp(
 /**
  * Redes sociales. Para quitar una red, borra su línea; para agregar otra,
  * copia una línea y cambia el nombre y la URL.
- * TODO: reemplazar por las URLs reales de las redes de la fundación.
  */
 export const redes = [
-	{ nombre: 'Facebook', url: 'https://facebook.com/TODO' },
-	{ nombre: 'Instagram', url: 'https://instagram.com/TODO' },
-	{ nombre: 'YouTube', url: 'https://youtube.com/@TODO' },
+	{ nombre: 'Facebook FundeUpia', url: 'https://www.facebook.com/fundeupia.villanueva' },
+	{
+		nombre: 'Facebook Ondas del Upía',
+		url: 'https://www.facebook.com/profile.php?id=61572934645655',
+	},
+	{ nombre: 'YouTube Ondas del Upía', url: 'https://www.youtube.com/@ondasdelupia' },
 ];
 
 /** Datos de la emisora. */

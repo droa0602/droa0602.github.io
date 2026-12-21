@@ -543,8 +543,11 @@ body.con-boton-radio {
    .hero h1 del @media de pantallas grandes. */
 .hero.hero-con-foto h1 {
 	color: #fff;
-	font-size: clamp(2.2rem, 6vw, 6rem);
+	font-size: clamp(1.9rem, 5vw, 4.75rem);
 	letter-spacing: -0.01em;
+	/* El nombre es largo: reparte las palabras en líneas parejas. */
+	text-wrap: balance;
+	max-width: 18ch;
 	text-shadow: 0 2px 16px rgba(0, 0, 0, 0.4);
 }
 
@@ -631,6 +634,32 @@ body.con-boton-radio {
 
 .tarjeta-plana p {
 	margin: 0;
+}
+
+/* Variante con foto de fondo (ejes del Inicio). La ruta de la foto la pasa
+   la página en --foto, y --foto-pos qué parte se ve al recortarla. El velo
+   azul, más oscuro abajo, es para que el texto blanco se lea sobre
+   cualquier foto; el texto va pegado abajo. */
+.tarjeta-foto {
+	background:
+		linear-gradient(rgba(0, 20, 61, 0.35), rgba(0, 20, 61, 0.9) 70%),
+		var(--foto) var(--foto-pos, center) / cover no-repeat;
+	border: 0;
+	border-top: 4px solid var(--color-amarillo);
+	color: #fff;
+	min-height: 16rem;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+}
+
+.tarjeta-foto h3 {
+	color: #fff;
+}
+
+.tarjeta-foto p {
+	color: rgba(255, 255, 255, 0.9);
+	font-size: 0.95rem;
 }
 
 /* ---------------------------------------------------------------------------
@@ -1521,9 +1550,6 @@ body.con-boton-radio {
 	font-size: 0.85rem;
 }
 
-.footer-lista-enlaces {
-	margin-top: 0.9rem;
-}
 
 .footer-derechos {
 	margin: 2rem 0 0;

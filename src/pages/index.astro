@@ -43,8 +43,13 @@ const destacados = (await getCollection('proyectos'))
 	<!-- Ejes de trabajo de la fundación -->
 	<section class="seccion">
 		<h2 class="seccion-titulo">Nuestros ejes</h2>
+		<!-- Cada tarjeta lleva su foto de fondo (public/fondos/). --foto-pos
+		     dice qué parte de la foto se deja visible al recortarla. -->
 		<ul class="rejilla rejilla-cuatro">
-			<li class="tarjeta-plana">
+			<li
+				class="tarjeta-plana tarjeta-foto"
+				style="--foto: url('/fondos/fondo-cultura.jpg'); --foto-pos: center 65%"
+			>
 				<h3>Cultura, deporte y recreación</h3>
 				<p>
 					Fomentamos planes, programas y proyectos en pro de la cultura, el
@@ -52,21 +57,30 @@ const destacados = (await getCollection('proyectos'))
 					participación de jóvenes, niños y habitantes de la región.
 				</p>
 			</li>
-			<li class="tarjeta-plana">
+			<li
+				class="tarjeta-plana tarjeta-foto"
+				style="--foto: url('/fondos/fondo-desarrolloagropecuario.jpeg'); --foto-pos: center 75%"
+			>
 				<h3>Desarrollo agropecuario</h3>
 				<p>
 					Promovemos el desarrollo sostenible e incluyente del sector agrícola
 					y pecuario para contribuir al crecimiento económico.
 				</p>
 			</li>
-			<li class="tarjeta-plana">
+			<li
+				class="tarjeta-plana tarjeta-foto"
+				style="--foto: url('/fondos/fondo-medioambiente.jpg'); --foto-pos: center 35%"
+			>
 				<h3>Medio ambiente</h3>
 				<p>
 					Incentivamos a la población a proteger nuestros recursos hídricos,
 					así como la fauna y flora que nos rodea.
 				</p>
 			</li>
-			<li class="tarjeta-plana">
+			<li
+				class="tarjeta-plana tarjeta-foto"
+				style="--foto: url('/fondos/fondo-comunicacion.jpeg'); --foto-pos: center 40%"
+			>
 				<h3>Comunicación comunitaria</h3>
 				<p>
 					{radio.nombre}, nuestra emisora comunitaria, es el medio de
