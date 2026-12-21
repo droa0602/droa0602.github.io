@@ -14,12 +14,17 @@ export const sitio = {
 	// TODO: confirmar el nombre exacto como debe aparecer en el sitio.
 	nombre: 'FundeUpia',
 	nombreCompleto: 'Fundación FundeUpia',
-	// Frase corta que explica qué hace la fundación (se muestra en el Inicio).
-	// TODO: reemplazar por el lema real.
-	lema: 'Sembramos oportunidades en las comunidades del Upía',
-	// TODO: reemplazar. Se usa en la etiqueta <meta description> por defecto.
+	// Eslogan de la fundación. Se muestra debajo del título en la sección
+	// principal del Inicio y en el pie de página.
+	eslogan: 'Unidos, generando paz y progreso',
+	// Foto de fondo de la sección principal del Inicio. Ruta dentro de
+	// /public, escrita tal cual (con espacios y tildes): index.astro la
+	// convierte en una dirección web válida. Si se cambia el nombre del
+	// archivo, hay que cambiarlo también aquí.
+	fondoInicio: '/fotos de fondo backgrouds/Rio_Upía_en_el_puente_el_secreto.jpg',
+	// Se usa en la etiqueta <meta description> por defecto.
 	descripcion:
-		'Fundación FundeUpia: educación, acompañamiento social y desarrollo comunitario.',
+		'Fundación para el Desarrollo del Upía – FundeUpia: más de 40 años contribuyendo al desarrollo social, económico, cultural y educativo de la región.',
 	// Ruta del logo dentro de /public. Si se deja en '', el encabezado muestra
 	// el nombre escrito en texto.
 	// Las demás versiones del logo están en public/logo/ (ver LEEME.txt).
@@ -31,33 +36,35 @@ export const sitio = {
 
 /** Datos de contacto. Se muestran en el pie de página de TODAS las páginas. */
 export const contacto = {
-	// Número de WhatsApp SOLO con dígitos, incluyendo el indicativo del país
-	// y sin espacios ni signos (así lo exige el enlace wa.me).
-	// TODO: reemplazar por el número real.
-	whatsapp: '573001234567',
-	// El mismo número, escrito como se le muestra al visitante.
-	// TODO: reemplazar.
-	whatsappVisible: '+57 300 123 4567',
+	// Números para llamadas y WhatsApp (los dos sirven para ambas cosas).
+	// `digitos`: SOLO dígitos, con el indicativo del país (57) y sin espacios
+	//            ni signos, como lo exigen los enlaces wa.me y tel:.
+	// `visible`: el número escrito como se le muestra al visitante.
+	// El PRIMERO de la lista es el que usan los botones de WhatsApp del sitio.
+	telefonos: [
+		{ digitos: '573208017360', visible: '320 801 7360' },
+		{ digitos: '573108693481', visible: '310 869 3481' },
+	],
 	// Mensaje con el que se abre el chat de WhatsApp.
 	mensajeWhatsapp: 'Hola FundeUpia, quisiera más información.',
-	// TODO: reemplazar por el correo real.
-	correo: 'contacto@fundeupia.org',
-	// TODO: reemplazar por la dirección real.
-	direccion: 'Calle 00 # 00-00, Barrio Centro',
-	// TODO: reemplazar por la ciudad y el departamento.
-	ciudad: 'Ciudad, Departamento',
+	correo: 'fundeupiaoficial@gmail.com',
+	direccion: 'Calle 11 # 11-36, Centro',
+	ciudad: 'Villanueva, Casanare',
 	// Horario de atención. Dejar en '' para que no se muestre.
-	// TODO: reemplazar.
-	horarioAtencion: 'Lunes a viernes, 8:00 a.m. a 5:00 p.m.',
+	horarioAtencion: 'Lunes a viernes, 7:00 a.m. a 5:00 p.m.',
 };
 
 /**
- * Enlace listo de WhatsApp, armado a partir de los datos de arriba.
- * No hace falta editarlo: cambia solo al cambiar `contacto.whatsapp`.
+ * Arma un enlace de WhatsApp con un mensaje ya escrito. Por defecto usa el
+ * primer número de `contacto.telefonos` y el mensaje general.
+ * No hace falta editarlo: cambia solo al cambiar los datos de arriba.
  */
-export const enlaceWhatsapp = `https://wa.me/${contacto.whatsapp}?text=${encodeURIComponent(
-	contacto.mensajeWhatsapp,
-)}`;
+export function enlaceWhatsapp(
+	mensaje = contacto.mensajeWhatsapp,
+	digitos = contacto.telefonos[0].digitos,
+) {
+	return `https://wa.me/${digitos}?text=${encodeURIComponent(mensaje)}`;
+}
 
 /**
  * Redes sociales. Para quitar una red, borra su línea; para agregar otra,
@@ -72,10 +79,22 @@ export const redes = [
 
 /** Datos de la emisora. */
 export const radio = {
-	// TODO: reemplazar por el nombre real de la emisora.
-	nombre: 'Radio FundeUpia',
-	// TODO: reemplazar por la frecuencia real (ej. '104.7 FM').
-	frecuencia: '00.0 FM',
+	nombre: 'Ondas del Upía',
+	// Página web propia de la emisora. Dejar en '' para que no se muestre.
+	web: 'https://www.ondasdelupia.com',
+	// Municipios a los que llega la señal (se muestran en la portada de /radio/).
+	cobertura: [
+		'San Luis de Gaceno',
+		'Santa María',
+		'Campohermoso',
+		'Sabanalarga',
+		'Monterrey',
+		'Tauramena',
+		'Villanueva',
+		'Barranca de Upía',
+		'Cabuyaro',
+	],
+	frecuencia: '88.7 FM',
 	// Horario de emisión al aire, en una línea.
 	// TODO: reemplazar.
 	horario: 'Todos los días, de 6:00 a.m. a 10:00 p.m.',
@@ -190,10 +209,14 @@ export const equipo = [
  * TODO: subir los PDFs y completar la ruta de cada uno.
  */
 export const documentos = [
-	{ nombre: 'Informe de gestión', anio: '2025', archivo: '' },
-	{ nombre: 'Estados financieros', anio: '2025', archivo: '' },
-	{ nombre: 'Certificado de existencia y representación legal', anio: '2025', archivo: '' },
-	{ nombre: 'Estatutos de la fundación', anio: '', archivo: '' },
+	{ nombre: 'Informe de gestión', anio: '2025', archivo: '/documentos/informe-gestion-2025.pdf' },
+	{ nombre: 'Estados financieros', anio: '2025', archivo: '/documentos/estados-financieros-2025.pdf' },
+	{
+		nombre: 'Certificado de existencia y representación legal',
+		anio: '2026',
+		archivo: '/documentos/certificado-camara-comercio.pdf',
+	},
+	{ nombre: 'Estatutos de la fundación', anio: '2026', archivo: '/documentos/estatutos-2026.pdf' },
 ];
 
 /** Una pestaña del menú. `hijos` son las sub-entradas que se despliegan. */
@@ -215,6 +238,7 @@ export const navegacion: ItemMenu[] = [
 	{ texto: 'Inicio', href: '/' },
 	{ texto: 'Nosotros', href: '/nosotros/' },
 	{ texto: 'Proyectos', href: '/proyectos/' },
+	{ texto: 'Servicios', href: '/servicios/' },
 	{
 		texto: 'Radio',
 		href: '/radio/',

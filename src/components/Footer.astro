@@ -26,7 +26,7 @@ const anio = new Date().getFullYear();
 						<p class="footer-titulo">{sitio.nombreCompleto}</p>
 					)
 				}
-				<p class="footer-lema">{sitio.lema}</p>
+				<p class="footer-lema">{sitio.eslogan}</p>
 			</div>
 
 			<!-- Columna 2: cómo contactarnos -->
@@ -34,10 +34,22 @@ const anio = new Date().getFullYear();
 				<h2 class="footer-titulo">Contacto</h2>
 				<ul class="footer-lista">
 					<li>
-						<span class="footer-etiqueta">WhatsApp</span>
-						<a href={enlaceWhatsapp} target="_blank" rel="noopener">
-							{contacto.whatsappVisible}
-						</a>
+						<span class="footer-etiqueta">Llamadas y WhatsApp</span>
+						{
+							contacto.telefonos.map((telefono) => (
+								<span class="footer-telefono">
+									<a href={`tel:+${telefono.digitos}`}>{telefono.visible}</a>
+									<a
+										href={enlaceWhatsapp(undefined, telefono.digitos)}
+										target="_blank"
+										rel="noopener"
+										class="footer-whatsapp"
+									>
+										WhatsApp
+									</a>
+								</span>
+							))
+						}
 					</li>
 					<li>
 						<span class="footer-etiqueta">Correo</span>

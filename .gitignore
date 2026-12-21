@@ -13,3 +13,6 @@ dist/
 # Sistema operativo / editor
 .DS_Store
 Thumbs.db
+
+# Material de trabajo que NO se publica (borradores, documentos por revisar)
+material/

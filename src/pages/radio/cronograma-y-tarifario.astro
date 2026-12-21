@@ -6,12 +6,10 @@
 // Todos los datos salen de `radio.programacion` y `radio.tarifario` en
 // src/config/sitio.ts; no hay que tocar este archivo para cambiarlos.
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { radio, contacto } from '../../config/sitio';
+import { radio, enlaceWhatsapp } from '../../config/sitio';
 
 // Enlace de WhatsApp con el mensaje propio de pauta (distinto del general).
-const enlacePauta = `https://wa.me/${contacto.whatsapp}?text=${encodeURIComponent(
-	radio.tarifario.mensajeWhatsapp,
-)}`;
+const enlacePauta = enlaceWhatsapp(radio.tarifario.mensajeWhatsapp);
 ---
 
 <BaseLayout

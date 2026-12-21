@@ -1,0 +1,65 @@
+---
+// Página "Servicios" ("/servicios/"): la logística para eventos que ofrece la
+// fundación (espacios, silletería, sonido, etc.). Los textos vienen del
+// portafolio 2025 y se escriben aquí mismo, porque son propios de esta página.
+//
+// El botón de cotizar abre WhatsApp con el primer número de
+// `contacto.telefonos` (src/config/sitio.ts) y un mensaje propio.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { enlaceWhatsapp } from '../config/sitio';
+
+// Lo que la fundación provee para los eventos. Para agregar o quitar un
+// elemento, se agrega o borra una línea.
+const provisiones = [
+	{ nombre: 'Silletería', detalle: 'Sillas para eventos de cualquier tamaño.' },
+	{ nombre: 'Proyección', detalle: 'Equipos para presentaciones y videos.' },
+	{ nombre: 'Pendones', detalle: 'Piezas para identificar y promocionar tu evento.' },
+	{ nombre: 'Sonido y micrófonos', detalle: 'Amplificación para espacios abiertos y cerrados.' },
+	{
+		nombre: 'Logística',
+		detalle:
+			'Tenemos la experiencia, la capacidad y los espacios adecuados para generar los eventos que necesiten.',
+	},
+	{ nombre: 'Cubrimiento de eventos', detalle: 'Registro y difusión de tu evento.' },
+];
+
+const enlaceCotizar = enlaceWhatsapp(
+	'Hola FundeUpia, quisiera cotizar la logística para un evento.',
+);
+---
+
+<BaseLayout
+	titulo="Servicios"
+	descripcion="Servicios para eventos: silletería, proyección, pendones, sonido y micrófonos, logística y cubrimiento. 40 años de experiencia."
+>
+	<h1>Servicios</h1>
+
+	<!-- LO QUE PROVEEMOS -->
+	<section class="seccion">
+		<h2 class="seccion-titulo">Proveemos</h2>
+		<ul class="rejilla rejilla-tres">
+			{
+				provisiones.map((item) => (
+					<li class="tarjeta-plana">
+						<h3>{item.nombre}</h3>
+						<p>{item.detalle}</p>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+
+	<!-- CIERRE CON LLAMADO A COTIZAR -->
+	<section class="hero">
+		<h2>Somos tu mejor opción</h2>
+		<p class="hero-lema">
+			Con 40 años de experiencia, confía en nosotros para garantizar
+			soluciones efectivas y de calidad.
+		</p>
+		<div class="grupo-botones">
+			<a href={enlaceCotizar} class="boton" target="_blank" rel="noopener">
+				Cotizar por WhatsApp
+			</a>
+		</div>
+	</section>
+</BaseLayout>

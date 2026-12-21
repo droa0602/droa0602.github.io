@@ -1,6 +1,7 @@
 ---
 // Página de Inicio ("/"). Tiene tres partes:
-//   1. Sección principal: nombre de la fundación y frase que explica qué hace.
+//   1. Sección principal: nombre de la fundación, lema y eslogan sobre la
+//      foto de fondo; debajo, la presentación (Conócenos) y los ejes.
 //   2. Tarjetas de los proyectos marcados con `destacado: true`.
 //   3. Bloque pequeño de la radio (frecuencia y horario de emisión).
 //
@@ -22,36 +23,56 @@ const destacados = (await getCollection('proyectos'))
 
 <BaseLayout titulo="Inicio" descripcion={sitio.descripcion}>
 	<!-- 1. Sección principal -->
-	<section class="hero">
+	<section class="hero hero-con-foto" style={`--hero-foto: url('${encodeURI(sitio.fondoInicio)}')`}>
 		<h1>{sitio.nombreCompleto}</h1>
-		<p class="hero-lema">{sitio.lema}</p>
-		<div class="grupo-botones">
-			<a href="/proyectos/" class="boton">Ver nuestros proyectos</a>
-			<a href="/nosotros/" class="boton-secundario">Conócenos</a>
-		</div>
+		<p class="hero-eslogan">{sitio.eslogan}</p>
 	</section>
 
-	<!-- Presentación breve de la fundación -->
+	<!-- Presentación breve de la fundación (textos del portafolio 2025) -->
 	<section class="seccion">
-		<h2 class="seccion-titulo">Qué hacemos</h2>
+		<h2 class="seccion-titulo">Conócenos</h2>
 		<p class="seccion-intro">
-			<!-- TODO: reemplazar por el texto real. -->
-			TODO: dos o tres frases que expliquen a qué se dedica la fundación, en
-			qué zona trabaja y con qué comunidades. Este es el primer texto que lee
-			quien no conoce a FundeUpia.
+			La Fundación para el Desarrollo del Upía – FundeUpia es una entidad con
+			más de 40 años de trayectoria en la región, creada para fortalecer la
+			calidad de vida de sus habitantes a través de planes, programas y
+			proyectos de servicio social. Contribuimos al desarrollo social,
+			económico, cultural y educativo de la región.
 		</p>
-		<ul class="rejilla rejilla-tres">
+	</section>
+
+	<!-- Ejes de trabajo de la fundación -->
+	<section class="seccion">
+		<h2 class="seccion-titulo">Nuestros ejes</h2>
+		<ul class="rejilla rejilla-cuatro">
 			<li class="tarjeta-plana">
-				<h3>TODO: Línea de trabajo 1</h3>
-				<p>TODO: una frase que explique esta línea de trabajo.</p>
+				<h3>Cultura, deporte y recreación</h3>
+				<p>
+					Fomentamos planes, programas y proyectos en pro de la cultura, el
+					deporte, la recreación y el esparcimiento, e impulsamos la
+					participación de jóvenes, niños y habitantes de la región.
+				</p>
 			</li>
 			<li class="tarjeta-plana">
-				<h3>TODO: Línea de trabajo 2</h3>
-				<p>TODO: una frase que explique esta línea de trabajo.</p>
+				<h3>Desarrollo agropecuario</h3>
+				<p>
+					Promovemos el desarrollo sostenible e incluyente del sector agrícola
+					y pecuario para contribuir al crecimiento económico.
+				</p>
 			</li>
 			<li class="tarjeta-plana">
-				<h3>TODO: Línea de trabajo 3</h3>
-				<p>TODO: una frase que explique esta línea de trabajo.</p>
+				<h3>Medio ambiente</h3>
+				<p>
+					Incentivamos a la población a proteger nuestros recursos hídricos,
+					así como la fauna y flora que nos rodea.
+				</p>
+			</li>
+			<li class="tarjeta-plana">
+				<h3>Comunicación comunitaria</h3>
+				<p>
+					{radio.nombre}, nuestra emisora comunitaria, es el medio de
+					comunicación más antiguo de la región y transmite por radio y redes
+					sociales.
+				</p>
 			</li>
 		</ul>
 	</section>

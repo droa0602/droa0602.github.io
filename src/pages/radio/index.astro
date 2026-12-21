@@ -21,6 +21,15 @@ const secciones = navegacion.find((item) => item.href === '/radio/')?.hijos ?? [
 		<p>{radio.lema}</p>
 		<p class="frecuencia-grande">{radio.frecuencia}</p>
 		<p>{radio.horario}</p>
+		{
+			radio.web && (
+				<p>
+					<a href={radio.web} target="_blank" rel="noopener">
+						{radio.web.replace(/^https?:\/\//, '')}
+					</a>
+				</p>
+			)
+		}
 	</section>
 
 	<ul class="rejilla rejilla-tres">
@@ -35,4 +44,13 @@ const secciones = navegacion.find((item) => item.href === '/radio/')?.hijos ?? [
 			))
 		}
 	</ul>
+
+	<!-- Municipios a los que llega la señal (lista en src/config/sitio.ts) -->
+	<section class="seccion">
+		<h2 class="seccion-titulo">Cobertura</h2>
+		<p class="seccion-intro">Nuestra señal llega a una amplia región que comprende:</p>
+		<ul class="lista-municipios">
+			{radio.cobertura.map((municipio) => <li>{municipio}</li>)}
+		</ul>
+	</section>
 </BaseLayout>

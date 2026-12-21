@@ -13,7 +13,9 @@
 :root {
 	/* --- Colores. Cambiar aquí cambia todo el sitio. --- */
 	--color-fondo: #ffffff;
-	--color-fondo-suave: #f6f7fa; /* fondos de secciones y tarjetas */
+	/* Fondos de secciones y tarjetas: un celeste muy claro sacado del azul
+	   medio del logo, en lugar de gris. */
+	--color-fondo-suave: #edf4fb;
 	--color-texto: #1f2933;
 	--color-texto-suave: #52606d;
 
@@ -21,6 +23,11 @@
 	--color-primario: #00205f;
 	--color-primario-oscuro: #00143d;
 	--color-primario-suave: #e8eef7;
+
+	/* Azul medio de la papelería de la fundación (las franjas del
+	   portafolio). Para bordes y detalles. */
+	--color-azul-medio: #3a7fbf;
+	--color-azul-medio-borde: #c5dbef;
 
 	/* Amarillo del logo. SOLO para líneas y detalles decorativos: sobre
 	   blanco no se lee como texto, ni lleva letra blanca encima. */
@@ -61,6 +68,9 @@ body {
 	color: var(--color-texto);
 	background: var(--color-fondo);
 	line-height: 1.6;
+	/* Corta lo que sobresalga a los lados (el hero de ancho completo del
+	   Inicio). 'clip' y no 'hidden' para no romper el encabezado sticky. */
+	overflow-x: clip;
 }
 
 img {
@@ -453,8 +463,12 @@ body.con-boton-radio {
    INICIO: sección principal (hero) y bloque de la radio
    --------------------------------------------------------------------------- */
 
+/* Bloque destacado en el azul del logo, con la franja amarilla abajo. El
+   del Inicio cambia el fondo por la foto (.hero-con-foto). */
 .hero {
-	background: var(--color-primario-suave);
+	background: var(--color-primario);
+	color: #fff;
+	border-bottom: 4px solid var(--color-amarillo);
 	border-radius: var(--radio);
 	padding: 2rem 1.25rem;
 	margin-bottom: 2.5rem;
@@ -464,18 +478,87 @@ body.con-boton-radio {
 .hero h1 {
 	margin: 0 0 0.75rem;
 	font-size: 1.9rem;
-	color: var(--color-primario-oscuro);
+	color: #fff;
+}
+
+/* Bloque de cierre de Servicios, que reutiliza el estilo del hero. */
+.hero h2 {
+	margin: 0 0 0.75rem;
+	color: #fff;
 }
 
 .hero-lema {
 	font-size: 1.1rem;
-	color: var(--color-texto);
+	color: rgba(255, 255, 255, 0.88);
 	margin: 0 auto;
 	max-width: 46ch;
 }
 
 .hero .grupo-botones {
 	justify-content: center;
+}
+
+/* Sobre el azul, el botón principal va en amarillo con letra azul. */
+.hero .boton {
+	background: var(--color-amarillo);
+	color: var(--color-primario-oscuro);
+}
+
+.hero .boton:hover {
+	background: #ffd84d;
+	color: var(--color-primario-oscuro);
+}
+
+/* Hero del Inicio con foto de fondo (la ruta la pasa index.astro en la
+   variable --hero-foto). Lleva un velo azul oscuro encima de la foto para
+   que el texto blanco se lea aunque la foto tenga cielo claro.
+
+   Ocupa todo el ancho de la ventana aunque esté dentro de .contenedor: los
+   márgenes negativos lo estiran hasta los bordes (el overflow-x del body
+   evita la barra horizontal que deja la barra de desplazamiento). El
+   margin-top negativo anula el padding de <main> para que quede pegado al
+   encabezado. Mantiene la proporción 16:9 de la foto; en celular, donde
+   16:9 queda muy bajo para el texto, la altura mínima manda y la foto se
+   recorta a los lados. */
+.hero-con-foto {
+	background:
+		linear-gradient(rgba(0, 20, 61, 0.55), rgba(0, 20, 61, 0.7)),
+		var(--hero-foto) center / cover no-repeat;
+	color: #fff;
+	margin-inline: calc(50% - 50vw);
+	margin-top: -2rem;
+	border-radius: 0;
+	aspect-ratio: 16 / 9;
+	min-height: 22rem;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 3rem 1.25rem;
+}
+
+/* El texto crece con el ancho de la ventana (vw), igual que la foto, para
+   que guarde la proporción; clamp() le pone un mínimo para celular y un
+   máximo para pantallas muy grandes. Doble clase para ganarle a la regla
+   .hero h1 del @media de pantallas grandes. */
+.hero.hero-con-foto h1 {
+	color: #fff;
+	font-size: clamp(2.2rem, 6vw, 6rem);
+	letter-spacing: -0.01em;
+	text-shadow: 0 2px 16px rgba(0, 0, 0, 0.4);
+}
+
+.hero-eslogan {
+	display: inline-block;
+	margin: clamp(1rem, 2vw, 2.5rem) 0 0;
+	padding-top: clamp(0.75rem, 1.2vw, 1.5rem);
+	/* Línea amarilla del logo encima del eslogan. */
+	border-top: 3px solid var(--color-amarillo);
+	font-size: clamp(1.15rem, 2.4vw, 2.4rem);
+	font-weight: 700;
+	font-style: italic;
+	color: #fff;
+	text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
 }
 
 /* Bloque pequeño de la radio en el Inicio (usa el color de acento). */
@@ -530,9 +613,12 @@ body.con-boton-radio {
    NOSOTROS: misión/visión, equipo y transparencia
    --------------------------------------------------------------------------- */
 
+/* Tarjeta de texto (ejes del Inicio, misión y visión, servicios): fondo
+   celeste claro con la franja amarilla del logo arriba. */
 .tarjeta-plana {
 	background: var(--color-fondo-suave);
-	border: 1px solid var(--color-borde);
+	border: 1px solid var(--color-azul-medio-borde);
+	border-top: 4px solid var(--color-amarillo);
 	border-radius: var(--radio);
 	padding: 1.25rem;
 }
@@ -658,8 +744,8 @@ body.con-boton-radio {
 .dia-programacion h3 {
 	margin: 0;
 	padding: 0.75rem 1rem;
-	background: var(--color-fondo-suave);
-	border-bottom: 1px solid var(--color-borde);
+	background: var(--color-acento-suave);
+	border-bottom: 1px solid var(--color-acento-borde);
 	font-size: 1rem;
 }
 
@@ -699,12 +785,12 @@ body.con-boton-radio {
 
 /* Hueco reservado para la transmisión en vivo que todavía no existe. */
 .transmision-pendiente {
-	border: 2px dashed var(--color-borde);
+	border: 2px dashed var(--color-acento-borde);
 	border-radius: var(--radio);
 	padding: 2rem 1.25rem;
 	text-align: center;
 	color: var(--color-texto-suave);
-	background: var(--color-fondo-suave);
+	background: var(--color-acento-suave);
 }
 
 /* Video de YouTube incrustado de forma responsive (relación 16:9). */
@@ -750,6 +836,25 @@ body.con-boton-radio {
 	font-size: 1.15rem;
 	font-weight: 700;
 	color: var(--color-acento);
+}
+
+/* Municipios de cobertura de la radio, como etiquetas en fila. */
+.lista-municipios {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.lista-municipios li {
+	background: var(--color-acento-suave);
+	border: 1px solid var(--color-acento-borde);
+	color: var(--color-acento-oscuro);
+	font-weight: 600;
+	padding: 0.35rem 0.85rem;
+	border-radius: 999px;
 }
 
 /* Tarifario: lista servicio / precio. */
@@ -1091,6 +1196,10 @@ body.con-boton-radio {
 		font-size: 1.25rem;
 	}
 
+	.hero-con-foto {
+		padding: 3rem 2rem;
+	}
+
 	.marca-texto {
 		font-size: 1.45rem;
 	}
@@ -1200,6 +1309,18 @@ body.con-boton-radio {
 	letter-spacing: 0.04em;
 	font-weight: 700;
 	color: var(--color-amarillo);
+}
+
+/* Cada teléfono: el número (llamar) y al lado el enlace a WhatsApp. */
+.footer-telefono {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.6rem;
+}
+
+.footer-whatsapp {
+	font-size: 0.85rem;
 }
 
 .footer-lista-enlaces {
