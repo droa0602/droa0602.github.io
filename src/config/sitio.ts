@@ -113,6 +113,15 @@ export const radio = {
 	radioEnVivo: false,
 
 	// --------------------------------------------------------------------
+	// INTERRUPTOR DE LA PESTAÑA "NOTICIERO"
+	// --------------------------------------------------------------------
+	// false = el Noticiero no sale en el menú ni en la portada de la Radio, y
+	//         se pide a los buscadores que no lo muestren. Las páginas siguen
+	//         existiendo para quien tenga la dirección directa.
+	// true  = vuelve a aparecer. Cambiar SOLO esta línea.
+	mostrarNoticiero: false,
+
+	// --------------------------------------------------------------------
 	// TRANSMISIÓN EN VIVO POR YOUTUBE (dentro de la página /radio/en-vivo/)
 	// --------------------------------------------------------------------
 	// Mientras `activa` sea false, la página muestra un aviso de
@@ -460,11 +469,16 @@ export const navegacion: ItemMenu[] = [
 				href: '/radio/parrilla-de-programacion/',
 				descripcion: 'Los programas de cada día, con su horario.',
 			},
-			{
-				texto: 'Noticiero',
-				href: '/radio/noticiero/',
-				descripcion: 'Las noticias de la emisora y de la comunidad.',
-			},
+			// Se muestra u oculta con `radio.mostrarNoticiero`.
+			...(radio.mostrarNoticiero
+				? [
+						{
+							texto: 'Noticiero',
+							href: '/radio/noticiero/',
+							descripcion: 'Las noticias de la emisora y de la comunidad.',
+						},
+					]
+				: []),
 		],
 	},
 ];

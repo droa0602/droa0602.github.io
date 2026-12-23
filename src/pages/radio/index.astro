@@ -14,7 +14,7 @@ const secciones = navegacion.find((item) => item.href === '/radio/')?.hijos ?? [
 
 <BaseLayout
 	titulo={radio.nombre}
-	descripcion={`${radio.nombre}: ${radio.frecuencia}. Programación y noticias.`}
+	descripcion={`${radio.nombre}: ${radio.frecuencia}. Programación${radio.mostrarNoticiero ? ' y noticias' : ''}.`}
 >
 	<section class="radio-encabezado">
 		<h1>{radio.nombre}</h1>

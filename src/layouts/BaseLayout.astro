@@ -21,6 +21,10 @@ interface Props {
 
 const { titulo, descripcion = sitio.descripcion, ancho = 'sitio' } = Astro.props;
 
+// Mientras el Noticiero esté oculto, los buscadores no deben mostrarlo.
+const ocultarEnBuscadores =
+	!radio.mostrarNoticiero && Astro.url.pathname.startsWith('/radio/noticiero');
+
 // La clase 'con-boton-radio' del <body> reserva espacio al final de la página
 // para que el botón flotante de la radio no tape el pie en celular. Solo se
 // aplica cuando el botón está activado en la configuración.
@@ -34,6 +38,7 @@ const { titulo, descripcion = sitio.descripcion, ancho = 'sitio' } = Astro.props
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="description" content={descripcion} />
 		<meta name="generator" content={Astro.generator} />
+		{ocultarEnBuscadores && <meta name="robots" content="noindex" />}
 		<title>{titulo} · {sitio.nombre}</title>
 	</head>
 	<body class:list={{ 'con-boton-radio': radio.radioEnVivo }}>
