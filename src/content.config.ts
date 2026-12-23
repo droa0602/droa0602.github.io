@@ -41,18 +41,36 @@ const noticias = defineCollection({
 
 // Proyectos de la fundación. Cada proyecto es un archivo .md dentro de
 // src/content/proyectos/ y el nombre del archivo define su URL:
-// "huertas-comunitarias.md" se publica en /proyectos/huertas-comunitarias/.
+// "semillero.md" se publica en /proyectos/semillero/.
 const proyectos = defineCollection({
 	loader: glob({ pattern: '**/*.md', base: './src/content/proyectos' }),
 	schema: z.object({
 		titulo: z.string(),
-		// Frase corta que se muestra en la tarjeta del listado y del Inicio.
-		resumen: z.string(),
+		// Frase corta para la tarjeta del listado y del Inicio. Opcional.
+		resumen: textoOpcional,
 		// Ruta de la imagen dentro de /public (ej. '/proyectos/huertas.jpg').
-		// Es opcional: si falta, la tarjeta muestra un recuadro de relleno.
-		imagen: z.string().optional(),
-		// Se escribe como texto (ej. 2026-03-15) y se convierte a fecha.
-		fecha: z.coerce.date(),
+		// Es la portada. Opcional: si falta, la tarjeta va sin imagen.
+		imagen: textoOpcional,
+		// Se escribe como texto (ej. 2026-03-15) y se convierte a fecha. Opcional.
+		fecha: z.coerce.date().optional(),
+		// Posición en el listado: 1 sale primero.
+		orden: z.number().default(99),
+		// Fotos de la página del proyecto. `alt` describe la foto para quien no
+		// la ve. `completa: true` la muestra sin recortar (afiches, verticales).
+		galeria: z
+			.array(z.object({ foto: z.string(), alt: z.string(), completa: z.boolean().default(false) }))
+			.default([]),
+		// Series de audio, cada una con sus capítulos. `aviso` es un texto corto
+		// para las que todavía no tienen audios.
+		series: z
+			.array(
+				z.object({
+					titulo: z.string(),
+					aviso: textoOpcional,
+					capitulos: z.array(z.object({ titulo: z.string(), audio: z.string() })).default([]),
+				}),
+			)
+			.default([]),
 		// true = aparece también en las tarjetas destacadas del Inicio.
 		destacado: z.boolean().default(false),
 	}),

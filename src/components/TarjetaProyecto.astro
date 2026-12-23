@@ -15,7 +15,7 @@ const { proyecto } = Astro.props;
 const { titulo, resumen, imagen, fecha, destacado } = proyecto.data;
 
 const enlace = `/proyectos/${proyecto.id}/`;
-const fechaFormateada = fecha.toLocaleDateString('es-ES', {
+const fechaFormateada = fecha?.toLocaleDateString('es-ES', {
 	month: 'long',
 	year: 'numeric',
 });
@@ -23,19 +23,14 @@ const fechaFormateada = fecha.toLocaleDateString('es-ES', {
 
 <li class="tarjeta">
 	{
-		imagen ? (
-			<img src={imagen} alt={titulo} class="tarjeta-imagen" loading="lazy" />
-		) : (
-			/* Relleno mientras el proyecto no tenga foto, para que la tarjeta
-			   no se vea rota. */
-			<div class="tarjeta-imagen-vacia">TODO: agregar imagen</div>
-		)
+		/* Sin portada, la tarjeta va solo con el texto. */
+		imagen && <img src={imagen} alt={titulo} class="tarjeta-imagen" loading="lazy" />
 	}
 	<div class="tarjeta-cuerpo">
 		{destacado && <span class="etiqueta">Destacado</span>}
 		<h3><a href={enlace}>{titulo}</a></h3>
-		<p class="fecha">{fechaFormateada}</p>
-		<p>{resumen}</p>
+		{fechaFormateada && <p class="fecha">{fechaFormateada}</p>}
+		{resumen && <p>{resumen}</p>}
 		<p class="tarjeta-pie">
 			<a href={enlace}>Ver el proyecto &rarr;</a>
 		</p>

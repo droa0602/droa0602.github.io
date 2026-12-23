@@ -1478,6 +1478,77 @@ body.con-boton-radio {
 }
 
 /* ---------------------------------------------------------------------------
+   PROYECTOS: galería de fotos y series de audio
+   --------------------------------------------------------------------------- */
+
+/* Aire entre las tarjetas o fotos y el pie de página. */
+main > .rejilla:last-child {
+	margin-bottom: 3rem;
+}
+
+.galeria {
+	list-style: none;
+	margin: 2rem 0 3rem;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+	gap: 1rem;
+}
+
+.galeria img {
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	background: var(--color-fondo-suave);
+}
+
+/* Afiches y fotos verticales: enteras, sin recortar. */
+.galeria .foto-completa {
+	object-fit: contain;
+}
+
+.serie-audio {
+	margin-top: 2rem;
+}
+
+.serie-audio h2 {
+	margin: 0 0 0.75rem;
+	font-size: 1.3rem;
+}
+
+.serie-audio ol {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	border: 1px solid var(--color-borde);
+	border-radius: var(--radio);
+}
+
+.serie-audio li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 1rem;
+	padding: 0.75rem 1rem;
+	font-weight: 600;
+}
+
+.serie-audio li + li {
+	border-top: 1px solid var(--color-borde);
+}
+
+.serie-audio audio {
+	flex: 1 1 16rem;
+	min-width: 0;
+	height: 2.75rem;
+}
+
+.serie-aviso {
+	margin: 0;
+	color: var(--color-texto-suave);
+}
+
+/* ---------------------------------------------------------------------------
    PANTALLAS GRANDES
    ---------------------------------------------------------------------------
    Desde 768px el menú se muestra siempre en una fila y el botón hamburguesa

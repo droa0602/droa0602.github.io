@@ -13,11 +13,11 @@ import TarjetaProyecto from '../components/TarjetaProyecto.astro';
 import { getCollection } from 'astro:content';
 import { sitio, radio } from '../config/sitio';
 
-// Solo los proyectos destacados, del más reciente al más antiguo, máximo 3
+// Solo los proyectos destacados, según su campo `orden`, máximo 3
 // para que la portada no se alargue.
 const destacados = (await getCollection('proyectos'))
 	.filter((proyecto) => proyecto.data.destacado)
-	.sort((a, b) => b.data.fecha.valueOf() - a.data.fecha.valueOf())
+	.sort((a, b) => a.data.orden - b.data.orden)
 	.slice(0, 3);
 ---
 

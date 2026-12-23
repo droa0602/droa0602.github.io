@@ -1,2 +1,17 @@
-Imagenes de los proyectos. Luego se escribe su ruta en el campo `imagen`
-del archivo .md del proyecto, por ejemplo: /proyectos/huertas.jpg
+Fotos y audios de los proyectos, en una carpeta por proyecto.
+
+Cada proyecto es un archivo .md en src/content/proyectos/. El nombre del
+archivo define la direccion: semillero.md se publica en /proyectos/semillero/.
+
+Campos que van entre los dos renglones de guiones (---):
+  titulo     obligatorio
+  resumen    frase corta para la tarjeta
+  imagen     portada, ej. /proyectos/semillero/portada.webp
+  fecha      formato AAAA-MM-DD
+  orden      posicion en el listado (1 sale primero)
+  destacado  true para que salga tambien en el Inicio (maximo 3)
+  galeria    fotos de la pagina: foto, alt (descripcion) y, si no se debe
+             recortar, completa: true
+  series     audios: titulo, aviso (opcional) y capitulos (titulo y audio)
+
+El texto del proyecto se escribe debajo del segundo renglon de guiones.
