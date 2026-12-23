@@ -1,8 +1,8 @@
 ---
-// Página "Nosotros" ("/nosotros/"): historia, misión, visión, organigrama
+// Página "Nosotros" ("/nosotros/"): misión, visión, organigrama
 // y transparencia.
 //
-// Los TEXTOS largos (historia, misión, visión) se escriben aquí mismo, porque
+// Los TEXTOS largos (misión y visión) se escriben aquí mismo, porque
 // son propios de esta página. En cambio el ORGANIGRAMA y los DOCUMENTOS salen
 // de src/config/sitio.ts, porque son listas que se editan seguido y conviene
 // tenerlas en un solo archivo.
@@ -13,26 +13,9 @@ import { sitio, documentos } from '../config/sitio';
 
 <BaseLayout
 	titulo="Nosotros"
-	descripcion="Historia, misión, visión, organigrama y documentos de la Fundación FundeUpia."
+	descripcion="Misión, visión, organigrama y documentos de la Fundación FundeUpia."
 >
 	<h1>Nosotros</h1>
-
-	<!-- HISTORIA -->
-	<section class="seccion">
-		<h2 class="seccion-titulo">Nuestra historia</h2>
-		<div class="cuerpo-entrada">
-			<p>
-				<!-- TODO: reemplazar por la historia real. -->
-				TODO: cuenta cómo y cuándo nació {sitio.nombreCompleto}, quién la
-				fundó y qué necesidad de la comunidad la motivó. Dos o tres párrafos
-				son suficientes.
-			</p>
-			<p>
-				TODO: segundo párrafo de la historia: los primeros proyectos, los
-				aliados que aparecieron y cómo ha crecido la fundación hasta hoy.
-			</p>
-		</div>
-	</section>
 
 	<!-- MISIÓN Y VISIÓN -->
 	<section class="seccion">
@@ -54,8 +37,8 @@ import { sitio, documentos } from '../config/sitio';
 			<li class="tarjeta-plana">
 				<h3>Visión</h3>
 				<p>
-					<!-- TODO: confirmar con la fundación. El texto original dice "en el
-					     2025" (ya pasó) y "900 MEGA MHz". -->
+					{/* TODO: confirmar con la fundación. El texto original dice "en el
+					     2025" (ya pasó) y "900 MEGA MHz". */}
 					La Fundación para el Desarrollo del Upía en el 2025 tendrá una
 					infraestructura modelo para el desarrollo de sus labores y contará con
 					una cobertura radial de 900 MEGA MHz, duplicará su oferta laboral y
@@ -110,13 +93,5 @@ import { sitio, documentos } from '../config/sitio';
 				))
 			}
 		</ul>
-
-		<p class="aviso-todo">
-			<strong>TODO:</strong> subir cada PDF a <code>public/documentos/</code> y
-			escribir su ruta en la lista <code>documentos</code> de
-			<code>src/config/sitio.ts</code> (por ejemplo
-			<code>/documentos/informe-gestion-2025.pdf</code>). Mientras la ruta esté
-			vacía, la fila aparece como "pendiente de publicar".
-		</p>
 	</section>
 </BaseLayout>
