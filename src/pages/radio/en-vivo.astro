@@ -84,32 +84,31 @@ const hayTransmision = radio.transmision.activa && radio.transmision.videoId !==
 		</p>
 	</section>
 
-	<!-- PRESENTADORES -->
-	<section class="seccion">
-		<h2 class="seccion-titulo">Presentadores</h2>
-		<ul class="rejilla rejilla-tres">
-			{
-				radio.presentadores.map((persona) => (
-					<li class="tarjeta-persona">
-						{
-							persona.foto ? (
-								<img src={persona.foto} alt={persona.nombre} class="persona-foto" loading="lazy" />
-							) : (
-								<div class="persona-inicial" aria-hidden="true">
-									{iniciales(persona.nombre)}
-								</div>
-							)
-						}
-						<p class="persona-nombre">{persona.nombre}</p>
-						<p class="persona-cargo">{persona.programa}</p>
-					</li>
-				))
-			}
-		</ul>
-		<p class="aviso-todo">
-			<strong>TODO:</strong> reemplazar los presentadores en la lista
-			<code>presentadores</code> de <code>src/config/sitio.ts</code> y subir sus
-			fotos a <code>public/equipo/</code>.
-		</p>
-	</section>
+	<!-- PRESENTADORES: solo si hay alguno en la lista -->
+	{
+		radio.presentadores.length > 0 && (
+			<section class="seccion">
+				<h2 class="seccion-titulo">Presentadores</h2>
+				<ul class="rejilla rejilla-tres">
+					{
+						radio.presentadores.map((persona) => (
+							<li class="tarjeta-persona">
+								{
+									persona.foto ? (
+										<img src={persona.foto} alt={persona.nombre} class="persona-foto" loading="lazy" />
+									) : (
+										<div class="persona-inicial" aria-hidden="true">
+											{iniciales(persona.nombre)}
+										</div>
+									)
+								}
+								<p class="persona-nombre">{persona.nombre}</p>
+								<p class="persona-cargo">{persona.programa}</p>
+							</li>
+						))
+					}
+				</ul>
+			</section>
+		)
+	}
 </BaseLayout>

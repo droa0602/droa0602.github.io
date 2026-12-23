@@ -138,13 +138,10 @@ export const radio = {
 	 * Presentadores de la emisora.
 	 * `foto`: ruta dentro de /public (ej. '/equipo/nombre.jpg'). Si se deja
 	 * en '', se muestra un círculo con las iniciales.
-	 * TODO: reemplazar por los presentadores reales.
+	 * Mientras la lista esté vacía, la sección no se muestra. Ejemplo:
+	 *   [{ nombre: 'Nombre y apellido', programa: 'Programa', foto: '' }]
 	 */
-	presentadores: [
-		{ nombre: 'TODO: Nombre y apellido', programa: 'TODO: Programa que presenta', foto: '' },
-		{ nombre: 'TODO: Nombre y apellido', programa: 'TODO: Programa que presenta', foto: '' },
-		{ nombre: 'TODO: Nombre y apellido', programa: 'TODO: Programa que presenta', foto: '' },
-	],
+	presentadores: [] as { nombre: string; programa: string; foto: string }[],
 };
 
 /** Un programa de la emisora (página /radio/parrilla-de-programacion/). */
@@ -462,7 +459,7 @@ export const navegacion: ItemMenu[] = [
 			{
 				texto: 'Radio en vivo',
 				href: '/radio/en-vivo/',
-				descripcion: 'Escúchanos, conoce la frecuencia y a nuestros presentadores.',
+				descripcion: 'Escúchanos y conoce nuestra frecuencia.',
 			},
 			{
 				texto: 'Parrilla de programación',
