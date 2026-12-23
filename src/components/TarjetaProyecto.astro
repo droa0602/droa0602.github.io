@@ -12,7 +12,15 @@ interface Props {
 }
 
 const { proyecto } = Astro.props;
-const { titulo, resumen, imagen, fecha, destacado } = proyecto.data;
+const { titulo, resumen, imagen, fecha, destacado, galeria, rotarPortada } = proyecto.data;
+
+// Portada: la foto fija si la hay; si no, hasta tres fotos de la galería, que
+// cambian cada 5 segundos (la animación está en global.css, .portada-rotativa).
+const portadas = imagen
+	? [{ foto: imagen, alt: titulo, completa: false }]
+	: rotarPortada
+		? galeria.slice(0, 3)
+		: [];
 
 const enlace = `/proyectos/${proyecto.id}/`;
 const fechaFormateada = fecha?.toLocaleDateString('es-ES', {
@@ -24,7 +32,18 @@ const fechaFormateada = fecha?.toLocaleDateString('es-ES', {
 <li class="tarjeta">
 	{
 		/* Sin portada, la tarjeta va solo con el texto. */
-		imagen && <img src={imagen} alt={titulo} class="tarjeta-imagen" loading="lazy" />
+		portadas.length > 0 && (
+			<div class:list={['portada-rotativa', `portada-de-${portadas.length}`]}>
+				{portadas.map(({ foto, alt, completa }, i) => (
+					<img
+						src={foto}
+						alt={i === 0 ? alt : ''}
+						class:list={['tarjeta-imagen', { 'portada-vertical': completa }]}
+						loading="lazy"
+					/>
+				))}
+			</div>
+		)
 	}
 	<div class="tarjeta-cuerpo">
 		{destacado && <span class="etiqueta">Destacado</span>}

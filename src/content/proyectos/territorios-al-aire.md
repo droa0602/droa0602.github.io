@@ -4,6 +4,9 @@ orden: 1
 destacado: true
 # TODO: agregar `resumen` e `imagen` (portada), y escribir el texto debajo
 # de los tres guiones. Los campos se explican en public/proyectos/LEEME.txt.
+# Sin portada hasta tener fotos propias: el afiche no se usa como portada.
+# Al agregar las fotos a `galeria` (de primeras), borrar la línea de abajo.
+rotarPortada: false
 galeria:
   - foto: '/proyectos/territorios-al-aire/afiche-2026.webp'
     alt: 'Afiche de la socialización técnica de Territorios al Aire 2026, para emisoras comunitarias'

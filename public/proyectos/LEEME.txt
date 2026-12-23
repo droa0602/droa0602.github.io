@@ -6,7 +6,10 @@ archivo define la direccion: semillero.md se publica en /proyectos/semillero/.
 Campos que van entre los dos renglones de guiones (---):
   titulo     obligatorio
   resumen    frase corta para la tarjeta
-  imagen     portada, ej. /proyectos/semillero/portada.webp
+  imagen     portada fija, ej. /proyectos/semillero/portada.webp
+             (sin este campo, la tarjeta rota entre las 3 primeras fotos
+             de la galeria)
+  rotarPortada  false para no usar la galeria como portada
   fecha      formato AAAA-MM-DD
   orden      posicion en el listado (1 sale primero)
   destacado  true para que salga tambien en el Inicio (maximo 3)

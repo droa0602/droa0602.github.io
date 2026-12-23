@@ -49,8 +49,11 @@ const proyectos = defineCollection({
 		// Frase corta para la tarjeta del listado y del Inicio. Opcional.
 		resumen: textoOpcional,
 		// Ruta de la imagen dentro de /public (ej. '/proyectos/huertas.jpg').
-		// Es la portada. Opcional: si falta, la tarjeta va sin imagen.
+		// Portada fija. Opcional: si falta, la tarjeta rota entre las primeras
+		// tres fotos de `galeria`.
 		imagen: textoOpcional,
+		// false = no usar las fotos de la galería como portada.
+		rotarPortada: z.boolean().default(true),
 		// Se escribe como texto (ej. 2026-03-15) y se convierte a fecha. Opcional.
 		fecha: z.coerce.date().optional(),
 		// Posición en el listado: 1 sale primero.

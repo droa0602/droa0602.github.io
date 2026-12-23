@@ -1481,6 +1481,69 @@ body.con-boton-radio {
    PROYECTOS: galería de fotos y series de audio
    --------------------------------------------------------------------------- */
 
+/* Portada que cambia de foto cada 5 segundos. Las fotos van apiladas: la
+   primera siempre está debajo y las otras aparecen encima por turnos. */
+.portada-rotativa {
+	position: relative;
+	overflow: hidden;
+}
+
+.portada-rotativa img + img {
+	position: absolute;
+	inset: 0;
+	height: 100%;
+	opacity: 0;
+}
+
+/* Fotos verticales: se recortan dejando a la vista la parte de arriba, que es
+   donde suelen estar las caras. */
+.portada-rotativa .portada-vertical {
+	object-position: center 15%;
+}
+
+.portada-de-2 img:nth-child(2) {
+	animation: portada-2-de-2 10s infinite;
+}
+
+.portada-de-3 img:nth-child(2) {
+	animation: portada-2-de-3 15s infinite;
+}
+
+.portada-de-3 img:nth-child(3) {
+	animation: portada-3-de-3 15s infinite;
+}
+
+/* Se detiene mientras el mouse o el teclado están sobre la tarjeta. */
+.tarjeta:is(:hover, :focus-within) .portada-rotativa img {
+	animation-play-state: paused;
+}
+
+@keyframes portada-2-de-2 {
+	0%, 50% { opacity: 0; }
+	58%, 92% { opacity: 1; }
+	100% { opacity: 0; }
+}
+
+/* La segunda se queda debajo hasta que la tercera termina de aparecer. */
+@keyframes portada-2-de-3 {
+	0%, 33.3% { opacity: 0; }
+	38.6%, 72% { opacity: 1; }
+	72.1%, 100% { opacity: 0; }
+}
+
+@keyframes portada-3-de-3 {
+	0%, 66.6% { opacity: 0; }
+	72%, 94.6% { opacity: 1; }
+	100% { opacity: 0; }
+}
+
+/* Quien pidió menos movimiento en su sistema ve el cambio sin desvanecido. */
+@media (prefers-reduced-motion: reduce) {
+	.portada-rotativa img + img {
+		animation-timing-function: step-end;
+	}
+}
+
 /* Aire entre las tarjetas o fotos y el pie de página. */
 main > .rejilla:last-child {
 	margin-bottom: 3rem;
