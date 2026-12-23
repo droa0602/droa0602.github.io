@@ -12,6 +12,7 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource-variable/hepta-slab": "^5.3.1",
     "astro": "^7.2.9"
   },
   "allowScripts": {

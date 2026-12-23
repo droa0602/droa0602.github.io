@@ -12,5 +12,7 @@ export default defineConfig({
 	redirects: {
 		'/blog': '/radio/noticiero',
 		'/blog/[slug]': '/radio/noticiero/[slug]',
+		// La página cambió de nombre al publicar la parrilla real.
+		'/radio/cronograma-y-tarifario': '/radio/parrilla-de-programacion',
 	},
 });

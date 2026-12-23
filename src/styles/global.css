@@ -962,52 +962,265 @@ body.con-boton-radio {
 	font-size: 1.8rem;
 }
 
-.dia-programacion {
-	border: 1px solid var(--color-borde);
-	border-radius: var(--radio);
-	overflow: hidden;
+/* --- Parrilla de programación (/radio/parrilla-de-programacion/) ---
+   Todo va de borde a borde de la ventana, como el hero del Inicio.
+   --parrilla-margen alinea el texto con el resto del sitio. */
+.parrilla {
+	--parrilla-margen: max(1.25rem, calc(50vw - var(--ancho-sitio) / 2 + 2rem));
+	--fuente-parrilla: 'Hepta Slab Variable', Rockwell, Georgia, serif;
+	margin-inline: calc(50% - 50vw);
 }
 
-.dia-programacion h3 {
+.parrilla :is(h1, h2, h3) {
+	font-family: var(--fuente-parrilla);
+	font-weight: 800;
+	letter-spacing: -0.02em;
+	line-height: 1.15;
 	margin: 0;
-	padding: 0.75rem 1rem;
-	background: var(--color-acento-suave);
-	border-bottom: 1px solid var(--color-acento-borde);
-	font-size: 1rem;
 }
 
-.dia-programacion ul {
+.parrilla-encabezado {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1.5rem 3rem;
+	padding: 2.25rem var(--parrilla-margen);
+	background: var(--color-amarillo);
+	color: var(--color-primario-oscuro);
+}
+
+.parrilla-encabezado h1 {
+	font-size: clamp(2rem, 5vw, 3.6rem);
+	max-width: 13ch;
+}
+
+.parrilla-encabezado p {
+	margin: 0.6rem 0 0;
+}
+
+.parrilla-ahora p {
+	margin: 0;
+}
+
+.parrilla-ahora .parrilla-ahora-nombre {
+	font-family: var(--fuente-parrilla);
+	font-weight: 800;
+	font-size: 1.35rem;
+}
+
+.parrilla-ahora .boton {
+	margin-top: 0.75rem;
+	border-radius: 999px;
+}
+
+.parrilla-pestanas {
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	padding-inline: max(0px, calc(50vw - var(--ancho-sitio) / 2));
+	background: var(--color-primario-oscuro);
+}
+
+.parrilla-pestanas a {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	min-height: 4rem;
+	color: #fff;
+	font-weight: 700;
+	line-height: 1.2;
+	text-decoration: none;
+}
+
+.parrilla-pestanas a:hover {
+	background: var(--color-primario);
+}
+
+.parrilla-pestanas a[aria-selected='true'] {
+	background: var(--color-amarillo);
+	color: var(--color-primario-oscuro);
+}
+
+.parrilla-pestanas a:focus-visible {
+	outline: 3px solid #fff;
+	outline-offset: -5px;
+}
+
+.parrilla-pestanas a[aria-selected='true']:focus-visible {
+	outline-color: var(--color-primario-oscuro);
+}
+
+.parrilla-hoy {
+	font-size: 0.75rem;
+	font-weight: 500;
+}
+
+/* Al abrir un enlace directo a un día (#jueves), deja a la vista las
+   pestañas y no las tapa el encabezado fijo. */
+.parrilla-dia {
+	scroll-margin-top: 10rem;
+}
+
+/* Título del día: solo hace falta cuando se ven todos los días seguidos
+   (sin JavaScript). Con pestañas lo sigue leyendo el lector de pantalla. */
+.parrilla-dia h2 {
+	padding: 1.25rem var(--parrilla-margen);
+}
+
+.parrilla-con-pestanas .parrilla-dia h2,
+.solo-lector {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.parrilla-lista {
 	list-style: none;
 	margin: 0;
 	padding: 0;
 }
 
-.dia-programacion li {
-	display: grid;
-	grid-template-columns: 5.5rem 1fr;
-	gap: 0.25rem 0.75rem;
-	padding: 0.75rem 1rem;
-	border-bottom: 1px solid var(--color-borde);
+/* Una franja por programa. En celular el banner va arriba. */
+.franja {
+	position: relative;
+	display: flex;
+	flex-direction: column-reverse;
+	background: var(--franja-color);
+	color: #fff;
 }
 
-.dia-programacion li:last-child {
-	border-bottom: 0;
+.franja-banner {
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+	border-radius: 0;
 }
 
-.programa-hora {
+.franja-info {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	padding: 1.25rem 1.25rem 1.75rem;
+}
+
+.franja-hora {
+	margin: 0;
+	font-family: var(--fuente-parrilla);
 	font-weight: 700;
-	color: var(--color-acento);
-	font-size: 0.9rem;
+	line-height: 1.3;
 }
 
-.programa-nombre {
-	font-weight: 600;
+.franja-inicio {
+	display: block;
+	color: #ffd84d;
+	font-size: 1.9rem;
+	font-weight: 800;
+	line-height: 1.15;
+	white-space: nowrap;
 }
 
-.programa-presenta {
-	grid-column: 2;
-	color: var(--color-texto-suave);
+.franja-inicio small {
+	font-size: 0.5em;
+}
+
+.franja h3 {
+	font-size: clamp(1.6rem, 2.7vw, 2.4rem);
+	text-wrap: balance;
+}
+
+.franja-descripcion {
+	margin: 0.5rem 0 0;
+}
+
+.franja-pie {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem 1.25rem;
+	margin-top: auto;
+}
+
+.franja-dias {
+	display: flex;
+	gap: 0.25rem;
+}
+
+.franja-dias span {
+	display: grid;
+	place-items: center;
+	width: 1.85rem;
+	height: 1.85rem;
+	border-radius: 50%;
+	background: rgba(0, 0, 0, 0.35);
+	color: rgba(255, 255, 255, 0.8);
+	font-size: 0.8rem;
+	font-weight: 700;
+}
+
+.franja-dias .se-emite {
+	background: #fff;
+	color: var(--color-primario-oscuro);
+}
+
+.franja-al-aire {
+	padding: 0.3rem 0.9rem;
+	border-radius: 999px;
+	background: var(--color-amarillo);
+	color: var(--color-primario-oscuro);
 	font-size: 0.9rem;
+	font-weight: 700;
+}
+
+.franja-avance {
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	height: 6px;
+	background: var(--color-amarillo);
+}
+
+/* Franja sin banner (Franja Comercial, Programación musical): una línea mucho más baja. */
+.franja-corta {
+	flex-flow: row wrap;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 0.25rem 1.5rem;
+	padding: 0.8rem var(--parrilla-margen);
+}
+
+/* Domingo: la franja queda pegada a las pestañas, que son del mismo azul. */
+.parrilla-dia > .franja-corta {
+	border-top: 3px solid var(--color-amarillo);
+}
+
+.franja.franja-corta h3 {
+	font-size: 1.1rem;
+}
+
+.franja-corta .franja-hora {
+	color: #ffd84d;
+	font-size: 0.95rem;
+}
+
+.parrilla [hidden] {
+	display: none;
+}
+
+@media (min-width: 768px) {
+	/* Texto a la izquierda y banner completo a la derecha. */
+	.franja:not(.franja-corta) {
+		display: grid;
+		grid-template-columns: 1fr min(50vw, 800px);
+	}
+
+	.franja-info {
+		padding: 2rem 1.5rem 2rem var(--parrilla-margen);
+	}
 }
 
 /* Hueco reservado para la transmisión en vivo que todavía no existe. */
@@ -1082,52 +1295,6 @@ body.con-boton-radio {
 	font-weight: 600;
 	padding: 0.35rem 0.85rem;
 	border-radius: 999px;
-}
-
-/* Tarifario: lista servicio / precio. */
-.lista-tarifas {
-	list-style: none;
-	margin: 0;
-	padding: 0;
-	border: 1px solid var(--color-borde);
-	border-radius: var(--radio);
-	overflow: hidden;
-}
-
-.lista-tarifas li {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 1rem;
-	padding: 0.9rem 1rem;
-	border-bottom: 1px solid var(--color-borde);
-}
-
-.lista-tarifas li:last-child {
-	border-bottom: 0;
-}
-
-.tarifa-servicio {
-	font-weight: 600;
-}
-
-.tarifa-detalle {
-	display: block;
-	font-weight: 400;
-	font-size: 0.9rem;
-	color: var(--color-texto-suave);
-}
-
-.tarifa-precio {
-	font-weight: 800;
-	color: var(--color-acento);
-	white-space: nowrap;
-}
-
-.tarifa-nota {
-	font-size: 0.9rem;
-	color: var(--color-texto-suave);
-	margin: 0.75rem 0 0;
 }
 
 /* Botón con el color de la radio. */

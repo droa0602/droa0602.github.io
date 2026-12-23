@@ -126,36 +126,6 @@ export const radio = {
 	},
 
 	/**
-	 * Programación por días. Cada día tiene su lista de programas con hora,
-	 * nombre y quién lo presenta.
-	 * TODO: reemplazar toda esta programación por la real.
-	 */
-	programacion: [
-		{
-			dia: 'Lunes a viernes',
-			programas: [
-				{ hora: '6:00 a.m.', nombre: 'TODO: Nombre del programa', presenta: 'TODO: Presentador' },
-				{ hora: '9:00 a.m.', nombre: 'TODO: Nombre del programa', presenta: 'TODO: Presentador' },
-				{ hora: '12:00 m.', nombre: 'TODO: Nombre del programa', presenta: 'TODO: Presentador' },
-				{ hora: '4:00 p.m.', nombre: 'TODO: Nombre del programa', presenta: 'TODO: Presentador' },
-			],
-		},
-		{
-			dia: 'Sábados',
-			programas: [
-				{ hora: '7:00 a.m.', nombre: 'TODO: Nombre del programa', presenta: 'TODO: Presentador' },
-				{ hora: '11:00 a.m.', nombre: 'TODO: Nombre del programa', presenta: 'TODO: Presentador' },
-			],
-		},
-		{
-			dia: 'Domingos',
-			programas: [
-				{ hora: '8:00 a.m.', nombre: 'TODO: Nombre del programa', presenta: 'TODO: Presentador' },
-			],
-		},
-	],
-
-	/**
 	 * Presentadores de la emisora.
 	 * `foto`: ruta dentro de /public (ej. '/equipo/nombre.jpg'). Si se deja
 	 * en '', se muestra un círculo con las iniciales.
@@ -166,27 +136,246 @@ export const radio = {
 		{ nombre: 'TODO: Nombre y apellido', programa: 'TODO: Programa que presenta', foto: '' },
 		{ nombre: 'TODO: Nombre y apellido', programa: 'TODO: Programa que presenta', foto: '' },
 	],
+};
 
+/** Un programa de la emisora (página /radio/parrilla-de-programacion/). */
+export interface Programa {
+	nombre: string;
+	/** Frase corta debajo del nombre. Dejar en '' para que no se muestre. */
+	descripcion: string;
 	/**
-	 * Tarifario de pauta publicitaria (página /radio/cronograma-y-tarifario/).
-	 * Cada fila es un servicio con su detalle y su precio, escritos tal como
-	 * se le muestran al visitante. Para quitar o agregar servicios, borra o
-	 * copia una línea.
-	 * TODO: reemplazar por las tarifas reales.
+	 * Horas en formato de 24 horas: '05:00', '17:00'. Si se dejan las dos en
+	 * '', la franja sale sin hora (solo para franjas sin banner).
 	 */
-	tarifario: {
-		// Texto pequeño debajo de la tabla. Dejar en '' para que no se muestre.
-		nota: 'TODO: Precios en pesos colombianos. Consulta descuentos por paquetes.',
-		// Mensaje con el que se abre WhatsApp desde el botón "Quiero pautar".
-		mensajeWhatsapp: 'Hola, quisiera información para pautar en la radio.',
-		tarifas: [
-			{ servicio: 'TODO: Cuña de 30 segundos', detalle: 'TODO: Por emisión', precio: 'TODO: $00.000' },
-			{ servicio: 'TODO: Mención en vivo', detalle: 'TODO: Por mención', precio: 'TODO: $00.000' },
-			{ servicio: 'TODO: Paquete mensual', detalle: 'TODO: 30 cuñas al mes', precio: 'TODO: $000.000' },
-			{ servicio: 'TODO: Patrocinio de programa', detalle: 'TODO: Por mes', precio: 'TODO: $000.000' },
+	inicio: string;
+	fin: string;
+	/**
+	 * Ruta del banner dentro de /public (horizontal, 1280 x 720). Si se deja
+	 * en '', sale como una línea delgada (así van la Franja Comercial y la
+	 * Programación musical).
+	 */
+	banner: string;
+	/** Color de fondo de la franja. Oscuro, porque lleva letra blanca. */
+	color: string;
+}
+
+/**
+ * Programas de la emisora. Aquí se cambia el horario, el nombre o el banner
+ * de un programa; el cambio se ve en todos los días en que se emite.
+ */
+export const programas = {
+	cafeCerrero: {
+		nombre: 'Café Cerrero',
+		descripcion: '',
+		inicio: '05:00',
+		fin: '06:00',
+		banner: '/programacion/cafe-cerrero.webp',
+		color: '#5a3420',
+	},
+	franjaComercial: {
+		nombre: 'Franja Comercial',
+		descripcion: '',
+		inicio: '06:00',
+		fin: '06:30',
+		banner: '',
+		color: '#00143d',
+	},
+	noticiero: {
+		nombre: 'Noticiero',
+		descripcion: '¡Somos tu voz! #Cuénteme',
+		inicio: '06:30',
+		fin: '08:00',
+		banner: '/programacion/noticiero.webp',
+		color: '#1f5f8f',
+	},
+	saludAlAire: {
+		nombre: 'Salud al Aire y en la Red',
+		descripcion: 'Veeduría de Salud y Asociación de Usuarios del Hospital Local de Villanueva',
+		inicio: '08:30',
+		fin: '08:55',
+		banner: '/programacion/salud-al-aire.webp',
+		color: '#1d3fbf',
+	},
+	mujeres: {
+		nombre: 'Mujeres unidas en el trabajo',
+		descripcion: 'Unidas en el trabajo, logramos más',
+		inicio: '08:30',
+		fin: '08:55',
+		banner: '/programacion/mujeres-unidas.webp',
+		color: '#5a2f62',
+	},
+	raices: {
+		nombre: 'Raíces de mi Piel',
+		descripcion: 'Cultura, valores, gastronomía y tradición afrocolombiana',
+		inicio: '08:30',
+		fin: '08:55',
+		banner: '/programacion/raices-de-mi-piel.webp',
+		color: '#6b2f1c',
+	},
+	trochando: {
+		nombre: 'Trochando Trochando',
+		descripcion: 'Por los caminos del Llano',
+		inicio: '09:00',
+		fin: '11:00',
+		banner: '/programacion/trochando-trochando.webp',
+		color: '#a83817',
+	},
+	ranchenatos: {
+		nombre: 'Ranchenatos',
+		descripcion: 'Rancheras y vallenatos',
+		inicio: '11:00',
+		fin: '13:00',
+		banner: '/programacion/ranchenatos.webp',
+		color: '#0f5fa8',
+	},
+	tardesDeOnda: {
+		nombre: 'Tardes de Onda',
+		descripcion: '',
+		inicio: '15:00',
+		fin: '17:00',
+		banner: '/programacion/tardes-de-onda.webp',
+		color: '#8a2468',
+	},
+	alCaerLaTarde: {
+		nombre: 'Llaneros al Caer la Tarde',
+		descripcion: '',
+		inicio: '17:00',
+		fin: '19:00',
+		banner: '/programacion/llaneros-al-caer-la-tarde.webp',
+		color: '#7a4310',
+	},
+	popularisimo: {
+		nombre: 'Popularísimo',
+		descripcion: '',
+		inicio: '19:00',
+		fin: '21:00',
+		banner: '/programacion/popularisimo.webp',
+		color: '#8e2430',
+	},
+	diasJoropos: {
+		nombre: 'Llaneros Días Joropos',
+		descripcion: 'Joropo para arrancar la mañana',
+		inicio: '06:00',
+		fin: '08:00',
+		banner: '/programacion/llaneros-dias-joropos.webp',
+		color: '#1b6655',
+	},
+	comunales: {
+		nombre: 'Comunales en Acción',
+		descripcion: '',
+		inicio: '09:00',
+		fin: '09:55',
+		banner: '/programacion/comunales-en-accion.webp',
+		color: '#2d6b3a',
+	},
+	programacionMusical: {
+		nombre: 'Programación musical',
+		descripcion: '',
+		inicio: '',
+		fin: '',
+		banner: '',
+		color: '#00143d',
+	},
+} satisfies Record<string, Programa>;
+
+/** Un día de la parrilla: una pestaña de la página. */
+export interface DiaParrilla {
+	dia: string;
+	/** Nombre corto para la pestaña. */
+	corto: string;
+	/** Programas en el orden en que se emiten (nombres de `programas`). */
+	programas: (keyof typeof programas)[];
+	/** Texto que se muestra si el día no tiene programas. */
+	mensaje?: string;
+}
+
+/** Parrilla semanal, de lunes a domingo (deben ir los siete días). */
+export const parrilla: DiaParrilla[] = [
+	{
+		dia: 'Lunes',
+		corto: 'Lun',
+		programas: [
+			'cafeCerrero',
+			'franjaComercial',
+			'noticiero',
+			'saludAlAire',
+			'trochando',
+			'ranchenatos',
+			'tardesDeOnda',
+			'alCaerLaTarde',
+			'popularisimo',
 		],
 	},
-};
+	{
+		dia: 'Martes',
+		corto: 'Mar',
+		programas: [
+			'cafeCerrero',
+			'franjaComercial',
+			'noticiero',
+			'mujeres',
+			'trochando',
+			'ranchenatos',
+			'tardesDeOnda',
+			'alCaerLaTarde',
+			'popularisimo',
+		],
+	},
+	{
+		dia: 'Miércoles',
+		corto: 'Mié',
+		programas: [
+			'cafeCerrero',
+			'franjaComercial',
+			'noticiero',
+			'raices',
+			'trochando',
+			'ranchenatos',
+			'tardesDeOnda',
+			'alCaerLaTarde',
+			'popularisimo',
+		],
+	},
+	{
+		dia: 'Jueves',
+		corto: 'Jue',
+		programas: [
+			'cafeCerrero',
+			'franjaComercial',
+			'noticiero',
+			'trochando',
+			'ranchenatos',
+			'tardesDeOnda',
+			'alCaerLaTarde',
+			'popularisimo',
+		],
+	},
+	{
+		dia: 'Viernes',
+		corto: 'Vie',
+		programas: [
+			'cafeCerrero',
+			'franjaComercial',
+			'noticiero',
+			'trochando',
+			'ranchenatos',
+			'tardesDeOnda',
+			'alCaerLaTarde',
+			'popularisimo',
+		],
+	},
+	{
+		dia: 'Sábado',
+		corto: 'Sáb',
+		programas: ['diasJoropos', 'comunales', 'programacionMusical'],
+	},
+	{
+		dia: 'Domingo',
+		corto: 'Dom',
+		programas: [],
+		mensaje: 'Los domingos solo hay programación musical.',
+	},
+];
 
 /** Un recuadro del organigrama. `nombre` puede quedar en '' (solo cargo). */
 export interface CargoOrganigrama {
@@ -267,9 +456,9 @@ export const navegacion: ItemMenu[] = [
 				descripcion: 'Escúchanos, conoce la frecuencia y a nuestros presentadores.',
 			},
 			{
-				texto: 'Cronograma y tarifario',
-				href: '/radio/cronograma-y-tarifario/',
-				descripcion: 'La programación por días y las tarifas para pautar.',
+				texto: 'Parrilla de programación',
+				href: '/radio/parrilla-de-programacion/',
+				descripcion: 'Los programas de cada día, con su horario.',
 			},
 			{
 				texto: 'Noticiero',

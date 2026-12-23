@@ -1,7 +1,7 @@
 ---
 // Portada de la Radio ("/radio/"). Es la página a la que lleva la pestaña
 // "Radio" del menú: muestra la frecuencia y una tarjeta por cada sub-entrada
-// (Radio en vivo, Cronograma y tarifario, Noticiero).
+// (Radio en vivo, Parrilla de programación, Noticiero).
 //
 // Las tarjetas NO están escritas aquí: salen de los `hijos` de la pestaña
 // Radio en `navegacion` (src/config/sitio.ts), así que el menú y esta página
@@ -14,7 +14,7 @@ const secciones = navegacion.find((item) => item.href === '/radio/')?.hijos ?? [
 
 <BaseLayout
 	titulo={radio.nombre}
-	descripcion={`${radio.nombre}: ${radio.frecuencia}. Programación, tarifas y noticias.`}
+	descripcion={`${radio.nombre}: ${radio.frecuencia}. Programación y noticias.`}
 >
 	<section class="radio-encabezado">
 		<h1>{radio.nombre}</h1>

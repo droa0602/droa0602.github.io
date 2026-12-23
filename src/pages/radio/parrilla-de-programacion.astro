@@ -1,0 +1,248 @@
+---
+// Parrilla de programación ("/radio/parrilla-de-programacion/"), segunda
+// sub-entrada de la pestaña Radio: una pestaña por día con los banners de los
+// programas en el orden en que se emiten.
+//
+// Todos los datos salen de `programas` y `parrilla` en src/config/sitio.ts;
+// no hay que tocar este archivo para cambiarlos.
+import '@fontsource-variable/hepta-slab';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { radio, programas, parrilla, type Programa } from '../../config/sitio';
+
+/** '13:30' → 810 (minutos desde la medianoche). */
+function minutos(hora: string) {
+	const [h, m] = hora.split(':').map(Number);
+	return h * 60 + m;
+}
+
+/** '13:30' → { reloj: '1:30', jornada: 'p.m.' } */
+function partesHora(hora: string) {
+	const [h, m] = hora.split(':');
+	return { reloj: `${Number(h) % 12 || 12}:${m}`, jornada: Number(h) < 12 ? 'a.m.' : 'p.m.' };
+}
+
+function horaTexto(hora: string) {
+	const { reloj, jornada } = partesHora(hora);
+	return `${reloj} ${jornada}`;
+}
+
+const dias = parrilla.map((d) => ({
+	...d,
+	id: d.dia.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(),
+	franjas: d.programas.map((clave) => ({
+		...(programas[clave] as Programa),
+		// En qué días de la semana sale (para los círculos L M M J V S D).
+		emision: parrilla.map((otro) => ({
+			dia: otro.dia,
+			seEmite: otro.programas.includes(clave),
+		})),
+	})),
+}));
+---
+
+<BaseLayout
+	titulo="Parrilla de programación"
+	descripcion={`Programación de ${radio.nombre} (${radio.frecuencia}) para cada día de la semana.`}
+>
+	<div class="parrilla" id="parrilla">
+		<section class="parrilla-encabezado">
+			<div>
+				<h1>Parrilla de programación</h1>
+				<p>{radio.nombre}, {radio.frecuencia}</p>
+			</div>
+			<div class="parrilla-ahora">
+				<!-- Lo llena el script si hay un programa al aire en este momento -->
+				<div id="parrilla-ahora" hidden>
+					<p>Ahora suena</p>
+					<p class="parrilla-ahora-nombre"></p>
+					<p class="parrilla-ahora-fin"></p>
+				</div>
+				<a href="/radio/en-vivo/" class="boton">
+					{radio.transmision.activa ? 'Escuchar en vivo' : 'Cómo escucharnos'}
+				</a>
+			</div>
+		</section>
+
+		<!-- Sin JavaScript son enlaces a cada día; el script los vuelve pestañas -->
+		<nav class="parrilla-pestanas" aria-label="Días de la semana">
+			{
+				dias.map((d) => (
+					<a href={`#${d.id}`} id={`pestana-${d.id}`}>
+						<span aria-hidden="true">{d.corto}</span>
+						<span class="solo-lector">{d.dia}</span>
+					</a>
+				))
+			}
+		</nav>
+
+		{
+			dias.map((d) => (
+				<section class="parrilla-dia" id={d.id} aria-labelledby={`pestana-${d.id}`}>
+					<h2>{d.dia}</h2>
+					{d.franjas.length === 0 && (
+						<div class="franja franja-corta" style="--franja-color: var(--color-primario-oscuro)">
+							<h3>{d.mensaje}</h3>
+						</div>
+					)}
+					{d.franjas.length > 0 && (
+						<ol class="parrilla-lista">
+							{d.franjas.map((p) => {
+								// Franja sin hora: solo el nombre, y no cuenta para "Ahora suena".
+							if (p.inicio === '') {
+								return (
+									<li class="franja franja-corta" style={`--franja-color: ${p.color}`}>
+										<h3>{p.nombre}</h3>
+									</li>
+								);
+							}
+							const datos = {
+									'data-inicio': minutos(p.inicio),
+									'data-fin': minutos(p.fin),
+									'data-nombre': p.nombre,
+									'data-hasta': horaTexto(p.fin),
+									style: `--franja-color: ${p.color}`,
+								};
+								return p.banner === '' ? (
+									<li class="franja franja-corta" {...datos}>
+										<p class="franja-hora">
+											{horaTexto(p.inicio)} a {horaTexto(p.fin)}
+										</p>
+										<h3>{p.nombre}</h3>
+										<span class="franja-al-aire" hidden />
+									</li>
+								) : (
+									<li class="franja" {...datos}>
+										<div class="franja-info">
+											<p class="franja-hora">
+												<span class="franja-inicio">
+													{partesHora(p.inicio).reloj} <small>{partesHora(p.inicio).jornada}</small>
+												</span>
+												a {horaTexto(p.fin)}
+											</p>
+											<div>
+												<h3>{p.nombre}</h3>
+												{p.descripcion && <p class="franja-descripcion">{p.descripcion}</p>}
+											</div>
+											<div class="franja-pie">
+												<div class="franja-dias" aria-hidden="true">
+													{p.emision.map((e) => (
+														<span class:list={{ 'se-emite': e.seEmite }}>{e.dia[0]}</span>
+													))}
+												</div>
+												<span class="solo-lector">
+													Se emite: {p.emision.filter((e) => e.seEmite).map((e) => e.dia).join(', ')}
+												</span>
+												<span class="franja-al-aire" hidden />
+											</div>
+										</div>
+										<img
+											class="franja-banner"
+											src={p.banner}
+											alt={`Banner de ${p.nombre}`}
+											width="1280"
+											height="720"
+											loading="lazy"
+										/>
+										<span class="franja-avance" hidden />
+									</li>
+								);
+							})}
+						</ol>
+					)}
+				</section>
+			))
+		}
+	</div>
+
+	<!-- is:inline: corre apenas se lee la página, para que no se alcancen a ver
+	     todos los días seguidos antes de que aparezcan las pestañas. -->
+	<script is:inline>
+		(() => {
+			const raiz = document.getElementById('parrilla');
+			const barra = raiz.querySelector('.parrilla-pestanas');
+			const pestanas = [...barra.querySelectorAll('a')];
+			const paneles = [...raiz.querySelectorAll('.parrilla-dia')];
+			const ahora = document.getElementById('parrilla-ahora');
+
+			// Hora de Colombia (UTC-5 todo el año), sin importar desde dónde se
+			// visite. `dia`: 0 = lunes ... 6 = domingo.
+			function horaColombia() {
+				const f = new Date(Date.now() - 5 * 60 * 60 * 1000);
+				return {
+					dia: (f.getUTCDay() + 6) % 7,
+					minuto: f.getUTCHours() * 60 + f.getUTCMinutes(),
+				};
+			}
+
+			function elegir(i) {
+				pestanas.forEach((p, n) => {
+					p.setAttribute('aria-selected', String(n === i));
+					p.tabIndex = n === i ? 0 : -1;
+					paneles[n].hidden = n !== i;
+				});
+			}
+
+			barra.setAttribute('role', 'tablist');
+			pestanas.forEach((p, i) => {
+				p.setAttribute('role', 'tab');
+				p.setAttribute('aria-controls', paneles[i].id);
+				paneles[i].setAttribute('role', 'tabpanel');
+				p.addEventListener('click', (e) => {
+					e.preventDefault();
+					elegir(i);
+					// Deja el día en la dirección, para poder compartir el enlace.
+					history.replaceState(null, '', p.hash);
+				});
+			});
+			barra.addEventListener('keydown', (e) => {
+				const i = pestanas.indexOf(document.activeElement);
+				const destino = { ArrowRight: (i + 1) % 7, ArrowLeft: (i + 6) % 7, Home: 0, End: 6, ' ': i }[e.key];
+				if (i < 0 || destino === undefined) return;
+				e.preventDefault();
+				pestanas[destino].focus();
+				pestanas[destino].click();
+			});
+
+			// Marca "Hoy" y el programa que está al aire.
+			function actualizar() {
+				const { dia, minuto } = horaColombia();
+				raiz.querySelectorAll('.parrilla-hoy').forEach((e) => e.remove());
+				const hoy = document.createElement('span');
+				hoy.className = 'parrilla-hoy';
+				hoy.textContent = 'Hoy';
+				pestanas[dia].append(hoy);
+
+				let actual = null;
+				raiz.querySelectorAll('.franja[data-inicio]').forEach((franja) => {
+					const inicio = Number(franja.dataset.inicio);
+					const fin = Number(franja.dataset.fin);
+					const alAire = paneles[dia].contains(franja) && minuto >= inicio && minuto < fin;
+					const etiqueta = franja.querySelector('.franja-al-aire');
+					const avance = franja.querySelector('.franja-avance');
+					etiqueta.hidden = !alAire;
+					if (avance) avance.hidden = !alAire;
+					if (!alAire) return;
+					actual = franja;
+					const quedan = fin - minuto;
+					const h = Math.floor(quedan / 60);
+					const m = quedan % 60;
+					etiqueta.textContent =
+						'Al aire, quedan ' + [h && h + ' h', m && m + ' min'].filter(Boolean).join(' ');
+					if (avance) avance.style.width = ((minuto - inicio) / (fin - inicio)) * 100 + '%';
+				});
+
+				ahora.hidden = !actual;
+				if (actual) {
+					ahora.querySelector('.parrilla-ahora-nombre').textContent = actual.dataset.nombre;
+					ahora.querySelector('.parrilla-ahora-fin').textContent = 'Hasta las ' + actual.dataset.hasta;
+				}
+			}
+
+			const pedido = paneles.findIndex((p) => '#' + p.id === location.hash);
+			raiz.classList.add('parrilla-con-pestanas');
+			elegir(pedido >= 0 ? pedido : horaColombia().dia);
+			actualizar();
+			setInterval(actualizar, 30000);
+		})();
+	</script>
+</BaseLayout>
